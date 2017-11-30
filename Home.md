@@ -5,11 +5,11 @@ TeXstudio is a platform-independent LaTeX editor with included PDF viewer. It pr
 For Users
 ---------
 
--   [Frequently Asked Questions](Frequently Asked Questions "wikilink")
+-   [Frequently Asked Questions](FrequentlyAskedQuestions "wikilink")
 
--   [Tips and Tricks](Tips and Tricks "wikilink")
+-   [Tips and Tricks](TipsAndTricks "wikilink")
 
--   Collection of [scripts](Scripts "wikilink") to extend TeXstudio
+-   Collection of [Scripts](Scripts "wikilink") to extend TeXstudio
 
 -   For general information on the usage and configuration, see the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html).
 
@@ -18,8 +18,8 @@ For Programmers and Contributers
 
 -   [Compiling](Compiling "wikilink")
 -   [Translating](Translating "wikilink")
--   [Syntax Highlighting](Syntax Highlighting "wikilink")
--   [Reporting Bugs](Reporting Bugs "wikilink")
+-   [Syntax Highlighting](SyntaxHighlighting "wikilink")
+-   [Reporting Bugs](ReportingBugs "wikilink")
 
 
 
