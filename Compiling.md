@@ -1,6 +1,6 @@
 This page contains some information on how to compile TeXstudio on different platforms.
 
-[TOC]
+**Note: This page hasn't been updated for quite a long time. Some things may not work anymore as described. Feedback and improvements are welcome.**
 
 General dependencies
 --------------------
