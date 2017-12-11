@@ -1,10 +1,3 @@
-<h1>Frequently Asked Questions </h1>
-
-
-
-[TOC]
-
-
 When will the next release be available?
 ==================
 There is no fixed release schedule for TXS. The added features have to be complete and sufficiently tested. Since it's a project we develop completely in our spare time, the time we can invest may strongly vary. Therefore it's hard to predict release dates.
