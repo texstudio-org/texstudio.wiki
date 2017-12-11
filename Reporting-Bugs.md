@@ -3,18 +3,20 @@ Please take the time to write a good bug report. In the end, everybody will be h
 
 Summary of rules for a good bug report:
 
-- check if there is already a bug report before opening a new one
-- don't place multiple reports in a single bug. Use a separate report for each bug.
-- give the version of TeXstudio
-- give the version of your operating system
-- Provide example/steps to reproduce
-- be prepared to answer additional questions we might have. (We have to close quite a few orphaned reports, because they are incomplete and we don't get feedback on questions).
-- when providing screenshots, describe or mark what is importatnt/buggy. Especially if the the look deviates distinctly from default, the major issue is easy to miss.
+- Check if there is already a bug report before opening a new one.
+- Don't place multiple reports in a single bug. Use a separate report for each bug.
+- Give the [version of TeXstudio](#version-of-TeXstudio).
+- Give the [version of your operating system](#operating-system).
+- Provide an [example and steps to reproduce](#provide-example-steps-to-reproduce) the issue.
+- Be prepared to answer additional questions we might have. (We have to close quite a few orphaned reports, because they are incomplete and we don't get feedback on questions).
+- When providing screenshots, describe or mark what is importatnt/buggy. Especially if the look deviates distinctly from default, the major issue is easy to miss.
 
 ## Version of TeXstudio
 Some bugs may already be resolved meanwhile. To determine whether the bug is a new one or an known one, the version in the about dialog (revision in brackets) is helpful.
+
 ## Operating System
 Some bugs are only present on some operating systems, hence it is important to know on which one to look.
+
 ## Provide Example/Steps to Reproduce
 Short descriptions of faulty behaviour is often ambigious. Please be as precise as possible. 
 
