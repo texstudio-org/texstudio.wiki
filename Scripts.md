@@ -6,7 +6,44 @@ Feel free to add your own scripts.
 
 <h1>User Scripts</h1>
 
-[TOC]
+- [Trivial eval example](#trivial-eval-example)
+- [Copy filename to clipboard](#copy-filename-to-clipboard)
+- [Remove all empty lines](#remove-all-empty-lines)
+- [Remove all duplicated lines](#remove-all-duplicated-lines)
+- [Remove whitespace at the end of all lines](#remove-whitespace-at-the-end-of-all-lines)
+- [Decode hex dumps](#decode-hex-dumps)
+- [Calculator](#calculator)
+- [Macro virus](#macro-virus)
+- [(tikz) Coordinate pair mover](#tikz-coordinate-pair-mover)
+- [Frequency counter](#frequency-counter)
+- [Sorting](#sorting)
+- [Pseudo-LaTeX generator](#pseudo-latex-generator)
+- [Change search panels to be case sensitive](#change-search-panels-to-be-case-sensitive)
+- [Convert selected text to uppercase](#convert-selected-text-to-uppercase)
+- [Auto-correct multiple capital letters](#auto-correct-multiple-capital-letters)
+- [Paste as LaTeX table](#paste-as-latex-table)
+- [Word Completion](#word-completion)
+- [Introspection](#introspection)
+- [Controlling Wrapping](#controlling-wrapping)
+- [Switching between no wrapping and soft wrapping at the window edge](#switching-between-no-wrapping-and-soft-wrapping-at-the-window-edge)
+- [Underlining with ulem-package](#underlining-with-ulem-package)
+- [Replace characters by their LaTeX equivalent while typing](#replace-characters-by-their-latex-equivalent-while-typing)
+- [Simultaneouly toggle Structure, Log and PDF](#simultaneouly-toggle-structure-log-and-pdf)
+- [Advanced Comment Toggle](#advanced-comment-toggle)
+- [Time tracker](#time-tracker)
+- [WakaTime Plugin](#wakatime-plugin)
+- [Mark Indexentry](#mark-indexentry)
+- [Git Commit and Push](#git-commit-and-push)
+- [Move cursor to the beginning of the text in the line](#move-cursor-to-the-beginning-of-the-text-in-the-line)
+- [Periodic auto-save all documents under a new name](#periodic-auto-save-all-documents-under-a-new-name)
+- [Protecting Capitalization of Bibtex Titles](#protecting-capitalization-of-bibtex-titles)
+- [Key Replacement: Automatically insert \<space\> before comment](#key-replacement-automatically-insert-space-before-comment)
+- [Automatic label creation by pressing space after a structure command](#automatic-label-creation-by-pressing-space-after-a-structure-command)
+- [Finding local line numbers in a verbatim environment](#finding-local-line-numbers-in-a-verbatim-environment)
+- [Finding the next sectioning command](#finding-the-next-sectioning-command)
+- [Insert citation and open completion menu](#insert-citation-and-open-completion-menu)
+- [Insert a \end{env} when hitting `Return` and the cursor is behind \begin{env}](#insert-a-endenv-when-hitting-return-and-the-cursor-is-behind-beginenv)
+- [Quoting a selection](#quoting-a-selection)
 
 Trivial eval example
 --------------------
@@ -444,7 +481,7 @@ If you are using the ulem package and want to use the command "\\ulem{}" instead
     else
         editor.document().editorView.insertMacro('\\underline{%|}')
 
-Replace characters by their LaTeX equivaltent while typing
+Replace characters by their LaTeX equivalent while typing
 ----------------------------------------------------------
 
 For languages with accented chars it is convenient to type the chars on the keyboard and have them translated to LaTeX code on the fly. This can be achived by the following script.
@@ -727,7 +764,7 @@ The following script capitalizes and protects the first letter of the word under
 
 Tested with: TXS 2.7.0
 
-Key Replacement: Automatically insert space before comment
+Key Replacement: Automatically insert \<space\> before comment
 ----------------------------------------------------------
 
 If you always want to have a space between your text and a comment, you may let TXS automatically insert a space if you type a comment sign (%) right behind a non-space. To do so, you can use a positive lookbehind regular expression as a trigger:
@@ -738,7 +775,7 @@ If you always want to have a space between your text and a comment, you may let 
 
      %%
 
-Automatic label creation by pressing <space> after a structure command
+Automatic label creation by pressing space after a structure command
 ----------------------------------------------------------------------
 
 If you want a label created for any section, subsection, chapter, etc. that you add, this script auto-generates a label after pressing <space> behind the structure command (e.g. \chapter{Foo bar}<space>). The label is preceded by a corresponding prefix and the title is sanitized (e.g. \chapter{Foo bar}\label{ch:foo-bar}). TXS provides label generation through the right-click menu in the structure view, but this is IMHO quicker and provides different prefixes for different types of structures.
