@@ -952,3 +952,18 @@ if (editor.cutBuffer.length) {
 ~~~~
 
 Tested with: TXS 2.12.6
+
+Insert backslash and start completion with "§"
+----------------------------------------------------------
+On some keyborad layouts, backslash is tedious to type. Hence other symbols maybe either to use as a starter to insert latex commands.
+
+Trigger: `§`
+
+~~~~
+%SCRIPT
+cursor.insertText("\\")
+app.normalCompletion();
+~~~~
+
+Tested with: TXS 2.12.8
+
