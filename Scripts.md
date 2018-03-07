@@ -44,6 +44,7 @@ Feel free to add your own scripts.
 - [Insert citation and open completion menu](#insert-citation-and-open-completion-menu)
 - [Insert a \end{env} when hitting `Return` and the cursor is behind \begin{env}](#insert-a-endenv-when-hitting-return-and-the-cursor-is-behind-beginenv)
 - [Quoting a selection](#quoting-a-selection)
+- [Insert backslash and start completion with "§"](#Insert backslash and start completion with "§")
 
 Trivial eval example
 --------------------
