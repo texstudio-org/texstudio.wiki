@@ -1,4 +1,4 @@
-This page will become a collection of user scripts which provides additional features that are to special to be implemented in the binary itself.
+This page will become a collection of user scripts which provides additional features that are too special to be implemented in the binary itself.
 
 A description of the scripting language can be found in the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html#SECTION33c). Notice that the available javascript functions may change in later TeXstudio releases.
 
