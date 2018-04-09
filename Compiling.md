@@ -70,7 +70,7 @@ After installing the development versions of Qt, Poppler and Phonon (latter two 
 
 The following was reported to download and compile the TXS 2.6.6 Version under Ubuntu 12.04 (when newer versions of TXS are released this will probably also work when exchanging the version numbers below with the most recent ones):
 
-    apt-get install build-essential debhelper devscripts libpoppler-qt4-dev
+    apt-get install build-essential debhelper devscripts libpoppler-qt4-dev libx11-dev
     wget 'http://sourceforge.net/projects/texstudio/files/texstudio/TeXstudio 2.6.6/texstudio-2.6.6.tar.gz/download' --output-document=texstudio-2.6.6.tar.gz
     cp texstudio-2.6.6.tar.gz texstudio_2.6.6.orig.tar.gz
     tar -xf texstudio-2.6.6.tar.gz
