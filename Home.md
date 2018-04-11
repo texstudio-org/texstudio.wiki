@@ -1,34 +1,28 @@
 TeXstudio is a platform-independent LaTeX editor with included PDF viewer. It provides modern features like interactive spell/syntax checking, code folding, extended text navigation, code completion and syntax highlighting.
 
 
-
 For Users
 ---------
 
--   [Frequently Asked Questions](FrequentlyAskedQuestions "wikilink")
+- [[Frequently Asked Questions]]
+- [[Tips and Tricks]]
+- Collection of [[Scripts]] to extend TeXstudio.
+- Collection of [[Word Lists and Dictionaries]] to improve your texts.
+- For general information on the usage and configuration, see the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html).
 
--   [Tips and Tricks](TipsAndTricks "wikilink")
-
--   Collection of [Scripts](Scripts "wikilink") to extend TeXstudio
-
--   For general information on the usage and configuration, see the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html).
 
 For Programmers and Contributers
 --------------------------------
 
--   [Compiling](Compiling "wikilink")
--   [Translating](Translating "wikilink")
--   [Syntax Highlighting](SyntaxHighlighting "wikilink")
--   [Reporting Bugs](ReportingBugs "wikilink")
-
-
+- [[Compiling]]
+- [[Translating]]
+- [[Syntax Highlighting]]
+- [[Reporting Bugs]]
 
 
 Screenshots
 --------------------------------
 
-
 [[project_screenshots]]
 [[project_admins]]
 [[download_button]]
-
