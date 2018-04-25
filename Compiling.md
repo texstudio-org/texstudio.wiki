@@ -7,7 +7,7 @@ General dependencies
 
 You need the following libraries to compile TeXstudio:
 
--   Qt (The morst recent 4.x version is recommended (currently 4.8.x). However it should work with Qt \>= 4.4. Please notify us if compilation against some Qt \>= 4.4 fails because we don't regularly check on all platforms.)
+-   Qt (The most recent 4.x version is recommended (currently 4.8.x). However it should work with Qt \>= 4.4. Please notify us if compilation against some Qt \>= 4.4 fails because we don't regularly check on all platforms.)
 -   Poppler, if you want to use the internal pdf viewer
 -   Phonon, if you want to watch movies in the internal pdf viewer
 
@@ -18,7 +18,7 @@ Windows
 
 ### Prerequisites
 
--   Recent Qt SDK available from qt.nokia.com (Most recent (Qt 4.8.x) recommended. However older versions should work, too.)
+-   Recent Qt SDK available from [qt.io](https://www.qt.io) (Most recent (Qt 4.8.x) recommended. However older versions should work, too.)
 -   If you want to compile the most recent code, you need to check out from the [mercurial repository](https://sourceforge.net/p/texstudio/hg/ci/default/tree/). For this you need a Mercurial client, e.g. [TortoiseHG](http://tortoisehg.bitbucket.org). Then create an empty directory and check hg.code.sf.net/p/texstudio/hg into this directory.
 -   You need to copy **all** dll files from a recent texstudio installation into your build directory (This is the directory in which texstudio.exe will be created. It depends on your setting in QtCreator.) You may skip this step and perfrom it later after setting up the build in QtCreator. If the dlls are not in the correct directory, the build will fail with a message on missing dlls.
 
