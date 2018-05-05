@@ -1,12 +1,12 @@
 The translation of TXS is based on Qt's translation framework. There are two ways of editing translations:
 
-- the web service transiflex
+- the web service transifex
 - the program QtLinguist
 
 Using transiflex
 ----------------
 
-Probably the easiest way of translating TeXstudio is online editing the [TeXstudio project on transiflex](https://www.transifex.com/texstudio/texstudio/dashboard/).
+Probably the easiest way of translating TeXstudio is online editing the [TeXstudio project on transifex](https://www.transifex.com/texstudio/texstudio/dashboard/).
 
 
 Using QtLinguist
