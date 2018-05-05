@@ -6,9 +6,11 @@ Since it's a project we develop completely in our spare time, the time we can in
 Therefore it's hard to predict release dates.
 
 If you are interested in the latest features, you can try a development version (no warranty for stability and correctness).
-We provide [development snapshots](https://sourceforge.net/projects/texstudio/files/texstudio/TeXstudio%20development/) in irregular intervals for windows.
-Linux users need to [compile TXS](https://github.com/texstudio-org/texstudio/wiki/Compiling) themselves.
-But it's straight forward.
+
+We provide development snapshots with every commit.
+For [OSX](https://bintray.com/sunderme/texstudio/texstudio-osx#files) and [windows](https://bintray.com/sunderme/texstudio/texstudio-win#files) builds are provided on bintray.com. For Ubuntu a [development ppa](https://launchpad.net/~sunderme/+archive/ubuntu/texstudio-daily) is set up.
+Linux users can easily [compile TXS](https://github.com/texstudio-org/texstudio/wiki/Compiling) themselves.
+
 
 
 Where are the settings stored?
