@@ -868,6 +868,7 @@ This script moves the cursor to the next sectioning command. It's just a demonst
         cursor.movePosition(1, cursorEnums.EndOfWord, cursorEnums.KeepAnchor);
     	if (commands.indexOf(cursor.selectedText()) >= 0) {
             cursor.setColumnNumber(cursor.anchorColumnNumber())
+            editor.scrollToFirstLine(cursor.lineNumber())
             break;
         }
     }
