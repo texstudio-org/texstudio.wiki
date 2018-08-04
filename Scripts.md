@@ -849,7 +849,7 @@ Tested with: TXS 2.9.4
 
 Finding the next sectioning command
 ----------------------------------------------------
-This script moves the cursor to the next sectioning command. It's just a demonstration and easily adaptable for other commands.
+This script moves the cursor to the next sectioning command. More information can be found in [this tex.stackexchange post](https://tex.stackexchange.com/questions/444433/move-editor-viewport-in-texstudio-script). It's just a demonstration and easily adaptable for other commands.
 
   
 ~~~~
