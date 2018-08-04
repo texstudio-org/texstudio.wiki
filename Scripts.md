@@ -874,7 +874,7 @@ This script moves the cursor to the next sectioning command. It's just a demonst
     }
 ~~~~
     
-Tested with: TXS 2.9.4
+Tested with: TXS 2.11.2
 
 Insert citation and open completion menu
 ----------------------------------------------------------
