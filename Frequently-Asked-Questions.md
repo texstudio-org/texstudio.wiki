@@ -175,7 +175,7 @@ Known problematic shortcuts will be changed or deactivated on startup based on t
 If you experience problems with certain characters, please report them so that we can add them to the exclude list.
 As a workaround, you can also change the corresponding shortcut in the options.
 
-ِDoes TeXstudio support projects (i.e. mulli-file documents)?
+ِDoes TeXstudio support projects (i.e. multi-file documents)?
 ==================
 Yes we do, but you won't find the word *project* anywhere. That's because of our philosophy that a project is implicit.
 As opposed to other editors in which you create a project or define a master file you don't have to configure anything in TeXstudio.
