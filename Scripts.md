@@ -1,6 +1,6 @@
 This page will become a collection of user scripts which provides additional features that are too special to be implemented in the binary itself.
 
-A description of the scripting language can be found in the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html#SECTION33c). Notice that the available javascript functions may change in later TeXstudio releases.
+A description of the scripting language can be found in the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html#SECTION33c). Notice that the available Javascript functions may change in later TeXstudio releases.
 
 Feel free to add your own scripts.
 
@@ -28,7 +28,7 @@ Feel free to add your own scripts.
 - [Switching between no wrapping and soft wrapping at the window edge](#switching-between-no-wrapping-and-soft-wrapping-at-the-window-edge)
 - [Underlining with ulem-package](#underlining-with-ulem-package)
 - [Replace characters by their LaTeX equivalent while typing](#replace-characters-by-their-latex-equivalent-while-typing)
-- [Simultaneouly toggle Structure, Log and PDF](#simultaneouly-toggle-structure-log-and-pdf)
+- [Simultaneously toggle Structure, Log and PDF](#simultaneously-toggle-structure-log-and-pdf)
 - [Advanced Comment Toggle](#advanced-comment-toggle)
 - [Time tracker](#time-tracker)
 - [WakaTime Plugin](#wakatime-plugin)
@@ -36,7 +36,7 @@ Feel free to add your own scripts.
 - [Git Commit and Push](#git-commit-and-push)
 - [Move cursor to the beginning of the text in the line](#move-cursor-to-the-beginning-of-the-text-in-the-line)
 - [Periodic auto-save all documents under a new name](#periodic-auto-save-all-documents-under-a-new-name)
-- [Protecting Capitalization of Bibtex Titles](#protecting-capitalization-of-bibtex-titles)
+- [Protecting Capitalization of BibTeX Titles](#protecting-capitalization-of-bibtex-titles)
 - [Key Replacement: Automatically insert \<space\> before comment](#key-replacement-automatically-insert-space-before-comment)
 - [Automatic label creation by pressing space after a structure command](#automatic-label-creation-by-pressing-space-after-a-structure-command)
 - [Finding local line numbers in a verbatim environment](#finding-local-line-numbers-in-a-verbatim-environment)
@@ -45,6 +45,7 @@ Feel free to add your own scripts.
 - [Insert a \end{env} when hitting `Return` and the cursor is behind \begin{env}](#insert-a-endenv-when-hitting-return-and-the-cursor-is-behind-beginenv)
 - [Quoting a selection](#quoting-a-selection)
 - [Insert backslash and start completion with "§"](#insert-backslash-and-start-completion-with-)
+- [Selecting a string beginning with $ and ending with $](#selecting-a-string-beginning-with--and-ending-with-)
 
 Trivial eval example
 --------------------
@@ -234,11 +235,14 @@ Sorts all lines in the document
 
     %SCRIPT
     var a = new Array();
-    for (var i=0;i<editor.document().lineCount();i++)
-      a.push(editor.text(i));
+    for (var i=0; i<editor.document().lineCount(); i++) {
+        a.push(editor.text(i));
+    }
     a.sort();
     var t = "";
-    for (var l in a) t+= a[l]+"\n";
+    for (var l in a) {
+        t+= a[l]+"\n";
+    }
     editor.setText(t);
 
 Tested with: TMX 2.1
@@ -318,22 +322,26 @@ Tested with: TMX 2.0
 Change search panels to be case sensitive
 -----------------------------------------
 
-    %SCRIPT
-    //Set the search panel of the editor
-    editor.searchPanel.findChild("cbCase").checked = true;
-    //Set the search panel of the pdf viewer
-    pdfs[0].search.findChild("cbCase").checked = true;
+~~~~
+%SCRIPT
+//Set the search panel of the editor
+editor.searchPanel.findChild("cbCase").checked = true;
+//Set the search panel of the pdf viewer
+pdfs[0].search.findChild("cbCase").checked = true;
+~~~~
 
 Tested with: TXS 2.4
 
 Convert selected text to uppercase
 ----------------------------------
 
-Note: From version 2.7 on, there is native support for changing case at Edit -\> Text Operations. You won't need this script anymore. However we'll leave it here as example code.
+Note: From version 2.7 on, there is native support for changing case at `Edit -> Text Operations`. You won't need this script anymore. However we'll leave it here as example code.
 
-    %SCRIPT
-    // Converts selected text to uppercase
-    cursor.replaceSelectedText(cursor.selectedText().toUpperCase())
+~~~~
+%SCRIPT
+// Converts selected text to uppercase
+cursor.replaceSelectedText(cursor.selectedText().toUpperCase())
+~~~~
 
 Tested with: TXS 2.5
 
@@ -379,9 +387,9 @@ Tested with: TXS 2.11.2
 
 Word Completion
 ---------------
-**Note:** Since TeXstudio natively provides word completion, this script mainly serves for demonstration. To use the built-in word completion, simply type the start of the word (at least 3 letters) and then hit `Ctrl+Space`.
+**Note:** Since TeXstudio natively provides word completion, this script mainly serves for demonstration. To use the built-in word completion, simply type the start of the word (at least 3 letters) and then hit <kbd>Ctrl</kbd>+<kbd>Space</kbd>.
 
-Having to type long words can be annoying, particularly with technical terms which may appear quite frequently in a text. The below script checks if the already typed characters match with the start of a word from a fixed word list. If so, the word is inserted. It is convenient to assign a handy shortcut such as Shift-Enter to the script.
+Having to type long words can be annoying, particularly with technical terms which may appear quite frequently in a text. The below script checks if the already typed characters match with the start of a word from a fixed word list. If so, the word is inserted. It is convenient to assign a handy shortcut such as <kbd>Shift</kbd>+<kbd>Enter</kbd> to the script.
 
     %SCRIPT
     // simple script for automatic word completion
@@ -395,8 +403,9 @@ Having to type long words can be annoying, particularly with technical terms whi
             break
         }
     }
-    if (cursor.hasSelection())
+    if (cursor.hasSelection()) {
         cursor.moveTo(cursor.anchorLineNumber(), cursor.anchorColumnNumber())
+    }
 
 Tested with: TXS 2.5
 
@@ -414,7 +423,7 @@ Tested with: TXS 2.5
 Controlling Wrapping
 --------------------
 
-The following scripts allows to set the linewrapping of the editor. **Note:** This only controls the editor. Changes are not reflected in the settings dialog. After accessing the settings dialog, the original value from the settings take over again. See the next example for a way to adjust the settings as well.
+The following script allows you to set the line wrapping of the editor. **Note:** This only controls the editor. Changes are not reflected in the settings dialog. After accessing the settings dialog, the original value from the settings take over again. See the next example for a way to adjust the settings as well.
 
     %SCRIPT
     // Set the wrap style of the editor
@@ -466,28 +475,31 @@ Teseted with: TXS 2.10.4
 Underlining with ulem-package
 -----------------------------
 
-If you are using the ulem package and want to use the command "\\ulem{}" instead of "\\underline{}" this little scipt detects, if the package is loaded and inserts the correct command automatically
+If you are using the `ulem` package and want to use the command `\ulem{}` instead of `\underline{}`, this little script detects if the package is loaded and inserts the correct command automatically.
 
     %SCRIPT
     packages = editor.document().containedPackages();
-    usingUlem = false
+    usingUlem = false;
     for (i=0; i<packages.length; i++) {
         if (packages[i] == "ulem") {
-            usingUlem = true
-            break
+            usingUlem = true;
+            break;
         }
     }
-    if (usingUlem)
-        editor.document().editorView.insertMacro('\\uline{%|}')
-    else
-        editor.document().editorView.insertMacro('\\underline{%|}')
+    if (usingUlem) {
+        editor.document().editorView.insertMacro('\\uline{%|}');
+    } else {
+        editor.document().editorView.insertMacro('\\underline{%|}');
+    }
 
 Replace characters by their LaTeX equivalent while typing
 ----------------------------------------------------------
 
-For languages with accented chars it is convenient to type the chars on the keyboard and have them translated to LaTeX code on the fly. This can be achived by the following script.
+For languages with accented chars it is convenient to type the chars on the keyboard and have them translated to LaTeX code on the fly.
+This can be achieved by the following script.
 
-Additionally, you have to set the trigger of the script to a regular expression matching all required chars. If there are only a few special chars, a simple or-list is ok: ä|ö|ü. In case of many replacements the more generic \\w may be used as trigger.
+Additionally, you have to set the trigger of the script to a regular expression matching all required chars. If there are only a few special chars, a simple or-list is ok: ä|ö|ü.
+In case of many replacements the more generic `\w` may be used as trigger.
 
 **Trigger:** ä|ö|u
 
@@ -507,12 +519,12 @@ or
     }
     editor.write(c)
 
-Simultaneouly toggle Structure, Log and PDF
+Simultaneously toggle Structure, Log and PDF
 -------------------------------------------
 
-This was a request by a user who wished to simultaneouly hide Structure, Log and PDF to have maximal space for editing. Moreover they should be restored afterwards easily.
+This was a request by a user who wished to simultaneously hide Structure, Log and PDF to have maximal space for editing. Moreover they should be restored afterwards easily.
 
-For convenience, you may assign a shortcut to the macro via Options -\> Configure TeXstudio -\> Shortcuts.
+For convenience, you may assign a shortcut to the macro via `Options -> Configure TeXstudio -> Shortcuts`.
 
     %SCRIPT
     visible = app.getManagedAction("main/view/show/outputview").checked
@@ -581,7 +593,7 @@ Takes a list of times (e.g. 13:14-15:16 or 52m, each on a separate line) and cal
     var r2 = /([0-9]+) *m *$/;
     var nt = "";
     var totald = 0;
-    for (var i=0;i<editor.document().lineCount();i++)  {
+    for (var i=0; i<editor.document().lineCount(); i++)  {
       var e = r.exec(editor.text(i));
       if (e) { 
         var fh = e[1] * 1;
@@ -621,7 +633,7 @@ Tested with: TMX 2.6.6 or later
 Mark Indexentry
 ---------------
 
-Mark the word "under the cursor" as an indexentry with \index{foo}foo. Use it with a Hotkey like Shift-F1 for a faster running.
+This script marks the word "under the cursor" as an indexentry with `\index{foo}foo`. Use it with a Hotkey like <kbd>Shift</kbd>+<kbd>F1</kbd> for a faster running.
 
     %SCRIPT
     cursor.select(cursorEnums.WordUnderCursor)
@@ -638,7 +650,7 @@ Tested with: TXS 2.8.0
 Git Commit and Push
 -------------------
 
-Simple Git commit and push support. Use it maybe with the ?save-file trigger. **Needs privileged write mode to run!** It will ask for it.
+Simple Git commit and push support. Use it maybe with the `?save-file` trigger. **Needs privileged write mode to run!** It will ask for it.
 
     %SCRIPT
     choisedialog = UniversalInputDialog(["Commit","Commit with Push"],"Git","choiseGIT")
@@ -683,7 +695,7 @@ Tested with: TXS 2.6.6
 Move cursor to the beginning of the text in the line
 ----------------------------------------------------
 
-Simply pressing the *Home* key moves the cursor to the start of the line. There is no native functionality to go to the start of the text (i.e. after the indentation). This can be accomplished with the following script. Pressing *Home* again, move it to the default beginning of the line.
+Simply pressing the <kbd>Home</kbd> key moves the cursor to the start of the line. There is no native functionality to go to the start of the text (i.e. after the indentation). This can be accomplished with the following script. Pressing <kbd>Home</kbd> again, move it to the default beginning of the line.
 
     %SCRIPT
     pos = cursor.columnNumber();
@@ -700,7 +712,7 @@ Simply pressing the *Home* key moves the cursor to the start of the line. There 
         cursor.movePosition(1, cursorEnums.StartOfLine);
     }
 
-As a second step, go to Options -\> Configure... -\> Shortcuts and assign *Home* to that new script.
+As a second step, go to Options -\> Configure... -\> Shortcuts and assign <kbd>Home</kbd> to that new script.
 
 </pre>
 Tested with: TXS 2.9.4
@@ -708,7 +720,7 @@ Tested with: TXS 2.9.4
 Periodic auto-save all documents under a new name
 -------------------------------------------------
 
-This script periodically saves all open documents under a new name (uses the \_bak suffix). Use the ?txs-start trigger to activate the script upon TXS launch.
+This script periodically saves all open documents under a new name (uses the \_bak suffix). Use the `?txs-start` trigger to activate the script upon TXS launch.
 
     %SCRIPT
     var Debug = false;  //default = false
@@ -745,23 +757,23 @@ This script periodically saves all open documents under a new name (uses the \_b
 
 Tested with: TXS 2.7
 
-Protecting Capitalization of Bibtex Titles
+Protecting Capitalization of BibTeX Titles
 ------------------------------------------
 
-Bibtex automatically changes the capitalization of titles according to the settings in the bibtex style. Sometimes it is necessary to protect capital letters to prevent bibtex changing their case; e.g.
+BibTeX automatically changes the capitalization of titles according to the settings in the BibTeX style. Sometimes it is necessary to protect capital letters to prevent BibTeX changing their case; e.g.
 
     title = "Pascal, {C}, {Java}: were they all conceived in {ETH}?"
 
 The following script capitalizes and protects the first letter of the word under the cursor:
 
     %SCRIPT
-    c = cursor
-    c.movePosition(1, cursorEnums.StartOfWord)
-    c.insertText('{')
-    c.movePosition(1, cursorEnums.NextCharacter, cursorEnums.KeepAnchor)
-    c.replaceSelectedText(c.selectedText().toUpperCase())
-    c.clearSelection()
-    c.insertText('}')
+    c = cursor;
+    c.movePosition(1, cursorEnums.StartOfWord);
+    c.insertText('{');
+    c.movePosition(1, cursorEnums.NextCharacter, cursorEnums.KeepAnchor);
+    c.replaceSelectedText(c.selectedText().toUpperCase());
+    c.clearSelection();
+    c.insertText('}');
 
 Tested with: TXS 2.7.0
 
@@ -770,16 +782,17 @@ Key Replacement: Automatically insert \<space\> before comment
 
 If you always want to have a space between your text and a comment, you may let TXS automatically insert a space if you type a comment sign (%) right behind a non-space. To do so, you can use a positive lookbehind regular expression as a trigger:
 
-*Trigger*: `(?language:latex)(?<=\\S)%`
-*Type*: normal
-*Text*: Note: the first character is a space. The % is doubled for escaping.
+**Trigger**: `(?language:latex)(?<=\\S)%` <br>
+**Type**: normal <br>
+**Text**: Note: the first character is a space. The % is doubled for escaping.
 
      %%
 
 Automatic label creation by pressing space after a structure command
 ----------------------------------------------------------------------
 
-If you want a label created for any section, subsection, chapter, etc. that you add, this script auto-generates a label after pressing <space> behind the structure command (e.g. \chapter{Foo bar}<space>). The label is preceded by a corresponding prefix and the title is sanitized (e.g. \chapter{Foo bar}\label{ch:foo-bar}). TXS provides label generation through the right-click menu in the structure view, but this is IMHO quicker and provides different prefixes for different types of structures.
+If you want a label created for any section, subsection, chapter, etc. that you add, this script auto-generates a label after pressing `<space>` behind the structure command (e.g. `\chapter{Foo bar}<space>`). The label is preceded by a corresponding prefix and the title is sanitized (e.g. `\chapter{Foo bar}\label{ch:foo-bar}`).
+TXS provides label generation through the right-click menu in the structure view, but this is IMHO quicker and provides different prefixes for different types of structures.
 
 How to use it:
 
@@ -795,7 +808,7 @@ As LaTeX content use:
     title = matches[matches.length-1];
     // shorten to three words
     title = title.match(/^([^ ]+ ){0,2}([^ ]+)?/i)[0];
-    // sanetize title
+    // sanitize title
     title = title.replace(/[äàáâã]/gi,"a");
     title = title.replace(/[ëèéêẽ]/gi,"e");
     title = title.replace(/[ïìíîĩ]/gi,"i");
@@ -822,64 +835,68 @@ As LaTeX content use:
     editor.write("\\label{"+type+":"+title+"}");
 
 
-Adjust the prefixes to your likings.
+Adjust the prefixes to your liking.
 
 Tested with: TXS 2.9.4
 
 Finding local line numbers in a verbatim environment
 ----------------------------------------------------
-Question: I want to find the local line number within a verbatim environment, because I want to reference it in the surrounding text.
+This script finds the local line number within a verbatim environment (e.g., useful if you want to reference it in the surrounding text).
 
-Solution: Place the cursor at the desired line and run the following script (it's convenient to assign a shortcut for running the script):
+To use: Place the cursor at the desired line and run the following script (it's convenient to assign a shortcut for running the script):
 
-    %SCRIPT
-    lines = editor.document().textLines();
-    for (var i=cursor.lineNumber(); i>=0; i--) {
-        l = lines[i]
-        if (l.indexOf("\\begin{verbatim}") >= 0) {
-            ln = cursor.lineNumber() - i
-            app.setClipboardText(ln)
-            alert('Local line number in itemize:\n' + ln + '\n(Copied to clipboard)');
-        }
+~~~~
+%SCRIPT
+lines = editor.document().textLines();
+for (var i=cursor.lineNumber(); i>=0; i--) {
+    l = lines[i];
+    if (l.indexOf("\\begin{verbatim}") >= 0) {
+        ln = cursor.lineNumber() - i;
+        app.setClipboardText(ln)
+        alert('Local line number in itemize:\n' + ln + '\n(Copied to clipboard)');
     }
+}
+~~~~
 
-This can easily adapted for other environments like minted or listings.
+This can easily adapted for other environments like `minted` or `listings`.
 
 Tested with: TXS 2.9.4
 
 Finding the next sectioning command
 ----------------------------------------------------
 This script moves the cursor to the next sectioning command. More information can be found in [this tex.stackexchange post](https://tex.stackexchange.com/questions/444433/move-editor-viewport-in-texstudio-script). It's just a demonstration and easily adaptable for other commands.
-
   
 ~~~~
-  %SCRIPT
-    commands = ["\\part", 
-                "\\chapter",
-                "\\section",
-                "\\subsection",
-                "\\subsubsection",
-                "\\paragraph"]
-    while (!cursor.atEnd()) {
-        cursor.movePosition(1, cursorEnums.NextWord)
-        if (cursor.nextChar() != '\\'.charCodeAt(0))
-            continue;
-        cursor.movePosition(1, cursorEnums.NextCharacter, cursorEnums.KeepAnchor);
-        cursor.movePosition(1, cursorEnums.EndOfWord, cursorEnums.KeepAnchor);
-    	if (commands.indexOf(cursor.selectedText()) >= 0) {
-            cursor.setColumnNumber(cursor.anchorColumnNumber())
-            editor.scrollToFirstLine(cursor.lineNumber())
-            break;
-        }
+%SCRIPT
+commands = ["\\part", 
+            "\\chapter",
+            "\\section",
+            "\\subsection",
+            "\\subsubsection",
+            "\\paragraph"];
+
+while (!cursor.atEnd()) {
+    cursor.movePosition(1, cursorEnums.NextWord)
+    if (cursor.nextChar() != '\\'.charCodeAt(0)) {
+        continue;
     }
+    cursor.movePosition(1, cursorEnums.NextCharacter, cursorEnums.KeepAnchor);
+    cursor.movePosition(1, cursorEnums.EndOfWord, cursorEnums.KeepAnchor);
+    if (commands.indexOf(cursor.selectedText()) >= 0) {
+        cursor.setColumnNumber(cursor.anchorColumnNumber())
+        editor.scrollToFirstLine(cursor.lineNumber())
+        break;
+    }
+}
 ~~~~
-    
+
+<img width=550 src=https://i.stack.imgur.com/jSYHg.gif>
+
 Tested with: TXS 2.11.2
 
 Insert citation and open completion menu
 ----------------------------------------------------------
-This simple script fills in the latex citation command and opens the completion menu so that you can choose the correct reference. You can replace \\autocite{} with other latex commands, i.e. \\cite{}.
-
+This simple script fills in the LaTeX citation command and opens the completion menu so that you can choose the correct reference. You can replace `\\autocite{}` with other LaTeX commands, i.e. `\\cite{}`.
 
 ~~~~
 %SCRIPT
@@ -893,44 +910,46 @@ Tested with: TXS 2.10.6
 
 Insert a \end{env} when hitting `Return` and the cursor is behind \begin{env}
 ----------------------------------------------------------
-This script is somewhat similar to `Idefix -> Complete -> Close latest open environment`. However it's specifically intend as an auto-completion when hitting `Return`. To achive this, bind the `Return` key to the macro using `Options -> Shortcuts`.
+This script is somewhat similar to `Idefix -> Complete -> Close latest open environment`. However it's specifically intended as an auto-completion when hitting `Return`. To achieve this, bind the `Return` key to the macro using `Options -> Shortcuts`.
 
 ~~~~
 %SCRIPT
 previousChar = function() {return String.fromCharCode(cursor.previousChar())}
 nextChar = function() {return String.fromCharCode(cursor.nextChar())}
 String.prototype.startsWith = function(searchString, position) {
-	position = position || 0;
-	return this.indexOf(searchString, position) === position;
+    position = position || 0;
+    return this.indexOf(searchString, position) === position;
 };
 
 getClosingEnvironment = function() {
-	// returns \end{env} if the cursor is at the end of \begin{env}
-	// returns undefined otherwise
-	if (previousChar() == '}')
-		cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
-	while (nextChar() != '{') {
-		if (cursor.atLineStart())
-			break;
-		cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
-	}
-	cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
-	cursor.movePosition(1, cursorEnums.StartOfWordOrCommand, cursorEnums.KeepAnchor);
+    // returns \end{env} if the cursor is at the end of \begin{env}
+    // returns undefined otherwise
+    if (previousChar() == '}') {
+        cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
+    }
+    while (nextChar() != '{') {
+        if (cursor.atLineStart())
+            break;
+        cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
+    }
+    cursor.movePosition(1, cursorEnums.Left, cursorEnums.KeepAnchor);
+    cursor.movePosition(1, cursorEnums.StartOfWordOrCommand, cursorEnums.KeepAnchor);
 
-	var result;
-	if (cursor.selectedText().startsWith("\\begin"))
-		result = cursor.selectedText().replace("\\begin", "\\end");
-	cursor.flipSelection();
-	cursor.clearSelection();
-	return result;
+    var result;
+    if (cursor.selectedText().startsWith("\\begin")) {
+        result = cursor.selectedText().replace("\\begin", "\\end");
+    }
+    cursor.flipSelection();
+    cursor.clearSelection();
+    return result;
 }
 
-var env = getClosingEnvironment()
+var env = getClosingEnvironment();
 cursor.insertLine();
 if (env !== undefined) {
-	cursor.insertLine();
-	cursor.insertText(env);
-	cursor.movePosition(1, cursorEnums.PreviousLine)
+    cursor.insertLine();
+    cursor.insertText(env);
+    cursor.movePosition(1, cursorEnums.PreviousLine);
 }
 ~~~~
 
@@ -945,11 +964,11 @@ Trigger: `"|'|\$`
 
 ~~~~
 %SCRIPT
-c = triggerMatches
+c = triggerMatches;
 if (editor.cutBuffer.length) {
-	editor.insertText(c + editor.cutBuffer + c)
+    editor.insertText(c + editor.cutBuffer + c);
 } else {
-	editor.insertText(c)
+    editor.insertText(c);
 }
 ~~~~
 
@@ -957,7 +976,7 @@ Tested with: TXS 2.12.6
 
 Insert backslash and start completion with "§"
 ----------------------------------------------------------
-On some keyborad layouts, backslash is tedious to type. Hence other symbols maybe either to use as a starter to insert latex commands.
+On some keyboard layouts, backslash is tedious to type. Hence, other symbols maybe easier to use as a starter to insert LaTeX commands.
 
 Trigger: `§`
 
@@ -969,3 +988,31 @@ app.normalCompletion();
 
 Tested with: TXS 2.12.8
 
+Selecting a string beginning with $ and ending with $
+----------------------------------------------------------
+This script assumes the mouse cursor is somewhere in between two `$` symbols *on the same line*, i.e., `$...$`, and highlights/selects everything in between. This functionality is similar to that of the <kbd>Ctrl</kbd>+<kbd>D</kbd> keyboard shortcut, which selects the single word that the cursor is on.
+
+Note that the script does *not* check whether the content between the `$`s are in a math environment. That is, if you have `There are $x$ apples| and $y$ oranges.` where `|` is the cursor, then `apples and` will become selected.
+
+~~~~
+%SCRIPT
+// grab the line the cursor is on
+var ln = cursor.lineNumber();
+var tl = editor.text(ln);
+
+// get text before and after cursor
+var beforeText = tl.substr(0, cursor.columnNumber());
+var afterText = tl.substr(cursor.columnNumber(), tl.length);
+
+// search for last $ before cursor, and first $ after cursor
+var op = beforeText.lastIndexOf('\$');
+var cl = afterText.indexOf('\$');
+if (op>=0 && cl>=0){
+    // match found, select everything between the $$
+    cursor.selectColumns(op+1, cl+cursor.columnNumber())
+}
+~~~~
+
+<img width=550 src=https://i.stack.imgur.com/QAp1x.gif>
+
+Tested with: TXS 2.12.11
