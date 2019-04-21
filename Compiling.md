@@ -33,10 +33,13 @@ Newer builds by us are generated via mxe.cc on linux. poppler is statically link
 ### Setting up
 
 When you open texstudio.pro for the first time in QtCreator, it will ask you for the targets. The default settings are fine. This creates a debug and a relase target.
-Release target works out of the box, after setting the make argument as explained below.
+
 #### Debug Version
 
-No further settings are required to build and run the application. However this is not suited for distribution, because the application will depend on the debug versions of the Qt dlls. For a distributable version you should build a relase version.
+Debug target may not compile in Windows because of _undefined reference to txs_assert_. In this case, you need to pass qmake the command line argument `NO_CRASH_HANDLER=1` (see image below). Note that if your build fails because of this error, you need to clean before building again with the argument.
+![qmake argument figure](https://i.postimg.cc/sfmkhbDk/qmake-argument.png)
+
+No further settings are required to build and run the application. However this is not suited for distribution, because the application will depend on the debug versions of the Qt dlls. For a distributable version you should build a release version.
 
 [Recent QtCreator documentation](http://doc.qt.io/qtcreator/creator-debugging.html) suggests that debugging now works out of the box (I have not tested this so far. Please confirm if you tried it).
 
