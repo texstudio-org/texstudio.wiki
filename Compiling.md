@@ -16,16 +16,24 @@ Windows
 
 ### Prerequisites
 
--   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 5.9.x recommended. However older versions should work, too.)
--   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory.
--   You need to copy **all** dll files from a 2.12.6 texstudio installation into your build directory (This is the directory in which texstudio.exe will be created. It depends on your setting in QtCreator.) You may skip this step and perfrom it later after setting up the build in QtCreator. If the dlls are not in the correct directory, the build will fail with a message on missing dlls.
+-   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 5.9.x recommended, working on Qt 5.12. However older versions should work, too.). Install QtScript and MinGW 32-bit components from the desired Qt version. 
+-   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`
+
+### Dependencies
+
+* You need to copy **all** dll files from a 2.12.6 texstudio installation into your build directory (This is the directory in which texstudio.exe will be created. It depends on your setting in QtCreator.) You may skip this step and perfrom it later after setting up the build in QtCreator. If the dlls are not in the correct directory, the build will fail with a message on missing dlls.
+* Altenative steps:
+  1. Build the project copying into the build folder zlib1.dll, libpoppler-qt5.dll and libpoppler.dll from a working TeXstudio installation. That build may not run correctly but will generate a .exe file.
+  2. From the build folder, execute `C:\Qt\5.X.X\mingwXX_32\bin\windeployqt.exe .` from a PowerShell or cmd prompt (replace path with your own installation). You may need to add to PATH windows environmental variable the MinGW and compilers bin paths (`C:\Qt\5.X.X\mingwXX_32\bin` and `C:\Qt\Tools\mingwXXX_32\bin`).
+This will resolve the Qt dll dependencies.
+  3. Now build again or run from QtCreator
 
 Newer builds by us are generated via mxe.cc on linux. poppler is statically linked into the binary thus no newer dll is available.
 
 ### Setting up
 
 When you open texstudio.pro for the first time in QtCreator, it will ask you for the targets. The default settings are fine. This creates a debug and a relase target.
-
+Release target works out of the box, after setting the make argument as explained below.
 #### Debug Version
 
 No further settings are required to build and run the application. However this is not suited for distribution, because the application will depend on the debug versions of the Qt dlls. For a distributable version you should build a relase version.
@@ -34,7 +42,10 @@ No further settings are required to build and run the application. However this 
 
 #### Release Version
 
-![Release settings](MakeRelease.png "fig:Release settings") To build a release version, *make* needs a *relase* command line argument. This is done in Build Settings -\> Make -\> Make arguments (see image to the right).
+To build a release version, *make* needs a *release* command line argument. This is done in Build Settings -\> Make -\> Make arguments (see image below).
+![Release settings](https://i.postimg.cc/j5tDDXVc/Make-Argument.png "fig:Release settings")
+
+
 
 ### Compile
 
