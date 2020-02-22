@@ -101,7 +101,8 @@ On Mac you need to install homebrew.
 Then install some essential packages in the terminal:
 
     `brew install qt5`
-    `brew install poppler --with-qt5`
+    `brew install poppler`
+    `brew install pkg-config`
 
 Next go to the TeXstudio source folder in the terminal:
 
@@ -109,6 +110,8 @@ Next go to the TeXstudio source folder in the terminal:
     `make -j 4`
 
 Alternatively you can use the ./BUILD.sh script (if the $PATH is set correctly, not by default). Now the texstudio.app should be in your source folder.
+
+For building the debug version, there seems to be an issue with Qt5UiTools. libQt5Uitools_debug.a is missing. A easy work-around is to copy libQt5Uitools.a to libQt5Uitools_debug.a.
 
 Optional (if you want a DMG file to use on other computers running OSX 10.8)
 
