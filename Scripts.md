@@ -22,6 +22,7 @@ Feel free to add your own scripts.
 - [Pseudo-LaTeX generator](#pseudo-latex-generator)
 - [Change search panels to be case sensitive](#change-search-panels-to-be-case-sensitive)
 - [Convert selected text to uppercase](#convert-selected-text-to-uppercase)
+- [Generate environment after typing trigger code](#Generate-environment-after-typing-trigger-code)
 - [Auto-correct multiple capital letters](#auto-correct-multiple-capital-letters)
 - [Paste as LaTeX table](#paste-as-latex-table)
 - [Word Completion](#word-completion)
@@ -346,6 +347,28 @@ cursor.replaceSelectedText(cursor.selectedText().toUpperCase())
 ~~~~
 
 Tested with: TXS 2.5
+
+Generate environment after typing trigger code
+----------------------------------------------
+
+When typing !mabc  (ends with space), the following is generated:
+~~~~
+\begin{multicols}{abc}
+
+\end{multicols}"
+~~~~
+
+**Trigger:** !m(\S)\s
+~~~~
+%SCRIPT
+env = triggerMatches[1]
+txt = "\\begin{multicols}{"+env+"}\n"
+txt = txt+"\n" 
+txt = txt+"\\end{multicols}\n" 
+cursor.insertText(txt)
+cursor.movePosition(2, cursorEnums.Up)
+cursor.movePosition(1, cursorEnums.StartOfLine)
+~~~~
 
 Auto-correct multiple capital letters
 -------------------------------------
