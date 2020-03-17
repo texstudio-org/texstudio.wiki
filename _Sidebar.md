@@ -1,0 +1,1 @@
+https://github.com/texstudio-org/texstudio.wiki.git
