@@ -2,6 +2,13 @@ This is a collection of useful tips and features for TeXstudio.
 
 We encourage users to contribute and write down, what they deem interesting for others to know.
 
+## Dark mode
+
+Dark mode support is currently worked on.
+The development version provides a set-up for syntax highlighting colors.
+Other schemes can be found [here](https://robjhyndman.com/hyndsight/dark-themes-for-writing/) and [here](https://tex.stackexchange.com/questions/108315/how-can-i-set-a-dark-theme-in-texstudio).
+The profiles to import should be changed from `[formats]` to `[formatsDark]`.
+
 
 ## Special comments
 
