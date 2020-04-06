@@ -167,23 +167,23 @@ To set up an always woking configuration, you can use paths relative to the texs
 
 ## Using a separate output directory
 
-If you want TeXstudio to keep all of the output files in a separate output directory you can achieve that by setting a few configuration options. Assuming that you use TeX Live and you want to set /home/john/texout as your output directory you need to do the following:
+If you want TeXstudio to keep all of the output files in a separate output directory you can achieve that by setting a few configuration options. Assuming that you use TeX Live and you want to set `/home/john/texout` as your output directory you need to do the following:
 
-* Open **Options / Configure TeXstudio...** and enable **Show Advanced Options** (lower left corner of the configuration popup window).
+* Open `Options / Configure TeXstudio...` and enable `Show Advanced Options` (lower left corner of the configuration popup window).
 
-* Go to **Build** settings and set **Default Compiler** as
+* Go to `Build` settings and set `Default Compiler` as
 ```
 pdflatex -synctex=1 -interaction=nonstopmode -output-directory=/home/john/texout %.tex
 ```
-(the important part here is **-output-directory**)
+(the important part here is `-output-directory`)
 
-* On the same Build screen add **/home/john/texout** to the directory lists in
+* On the same Build screen add `/home/john/texout` to the directory lists in
 ```
 Additional Search Paths / Log File
 Additional Search Paths / PDF File
 ```
 
-* If you are using the external PDF viewer, go to the **Commands** settings screen and set **External PDF viewer**, so that it can find the PDF file, e.g.
+* If you are using the external PDF viewer, go to the `Commands` settings screen and set `External PDF viewer`, so that it can find the PDF file, e.g.
 ```
 xdg-open ?p{pdf}:ame > /dev/null
 ```
