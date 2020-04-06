@@ -172,29 +172,36 @@ If you want TeXstudio to keep all of the output files in a separate output direc
 * Open **Options / Configure TeXstudio...** and enable **Show Advanced Options** (lower left corner of the configuration popup window).
 
 * Go to **Build** settings and set **Default Compiler** as
-> pdflatex -synctex=1 -interaction=nonstopmode -output-directory=/home/john/texout %.tex
+```
+pdflatex -synctex=1 -interaction=nonstopmode -output-directory=/home/john/texout %.tex
+```
 (the important part here is **-output-directory**)
 
 * On the same Build screen add **/home/john/texout** to the directory lists in
-**Additional Search Paths / Log File**
-**Additional Search Paths / PDF File**
+```
+Additional Search Paths / Log File
+Additional Search Paths / PDF File
+```
 
 * If you are using the external PDF viewer, go to the **Commands** settings screen and set **External PDF viewer**, so that it can find the PDF file, e.g.
-> xdg-open ?p{pdf}:ame > /dev/null
+```
+xdg-open ?p{pdf}:ame > /dev/null
+```
 (this can vary depending on your external PDF viewer)
 
 * If you have a build script that generates any article images into your output directory and then your article includes the images from the output directory, then you probably want a recent version of texlive (after 2019-05-07) because older versions before 2019-05-07 have a bug which prevents it from searching for graphics in the output directory. For more details see this [TeX Live bug](https://tug.org/pipermail/tex-k/2019-May/003014.html) 
 
 Alternatively if you have an older version of texlive you can use the following workaround in the preamble of your .tex file or in a custom .cls file (only needed if you use old texlive and include graphics from the output directory):
-
-`% Workaround a bug in the \includegraphics macro which fails to include images from the output directory`
-`% For more details see`
-`% https://github.com/latex3/latex2e/issues/145`
-`\def\Gin@getbase#1{%`
-`  \edef\Gin@tempa{%`
-`    \def\noexpand\@tempa####1#1\space{%`
-`      \def\noexpand\Gin@base{####1}}}%`
-`  \@iffileonpath{\filename@area\filename@base#1}%`
-`    {\Gin@tempa`
-`     \expandafter\@tempa\@filef@und`
-`     \edef\Gin@ext{#1}}{}}%`
+```
+% Workaround a bug in the \includegraphics macro which fails to include images from the output directory
+% For more details see
+% https://github.com/latex3/latex2e/issues/145
+\def\Gin@getbase#1{%
+  \edef\Gin@tempa{%
+    \def\noexpand\@tempa####1#1\space{%
+      \def\noexpand\Gin@base{####1}}}%
+  \@iffileonpath{\filename@area\filename@base#1}%
+    {\Gin@tempa
+     \expandafter\@tempa\@filef@und
+     \edef\Gin@ext{#1}}{}}%
+```
