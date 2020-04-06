@@ -186,16 +186,15 @@ If you want TeXstudio to keep all of the output files in a separate output direc
 * If you have a build script that generates any article images into your output directory and then your article includes the images from the output directory, then you probably want a recent version of texlive (after 2019-05-07) because older versions before 2019-05-07 have a bug which prevents it from searching for graphics in the output directory. For more details see this [TeX Live bug](https://tug.org/pipermail/tex-k/2019-May/003014.html) 
 
 Alternatively if you have an older version of texlive you can use the following workaround in the preamble of your .tex file or in a custom .cls file (only needed if you use old texlive and include graphics from the output directory):
-`
-% Workaround a bug in the \includegraphics macro which fails to include images from the output directory
-% For more details see
-% https://github.com/latex3/latex2e/issues/145
-\def\Gin@getbase#1{%
-  \edef\Gin@tempa{%
-    \def\noexpand\@tempa####1#1\space{%
-      \def\noexpand\Gin@base{####1}}}%
-  \@iffileonpath{\filename@area\filename@base#1}%
-    {\Gin@tempa
-     \expandafter\@tempa\@filef@und
-     \edef\Gin@ext{#1}}{}}%
-`
+
+`% Workaround a bug in the \includegraphics macro which fails to include images from the output directory`
+`% For more details see`
+`% https://github.com/latex3/latex2e/issues/145`
+`\def\Gin@getbase#1{%`
+`  \edef\Gin@tempa{%`
+`    \def\noexpand\@tempa####1#1\space{%`
+`      \def\noexpand\Gin@base{####1}}}%`
+`  \@iffileonpath{\filename@area\filename@base#1}%`
+`    {\Gin@tempa`
+`     \expandafter\@tempa\@filef@und`
+`     \edef\Gin@ext{#1}}{}}%`
