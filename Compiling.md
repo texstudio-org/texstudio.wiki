@@ -17,14 +17,14 @@ Windows
 ### Prerequisites
 
 -   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 5.9.x recommended, working on Qt 5.12. However older versions should work, too.). Install QtScript and MinGW 32-bit components from the desired Qt version. 
--   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`
+-   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`.
 
 ### Dependencies
 
 * You need to copy **all** dll files from a 2.12.6 texstudio installation into your build directory (This is the directory in which texstudio.exe will be created. It depends on your setting in QtCreator.) You may skip this step and perfrom it later after setting up the build in QtCreator. If the dlls are not in the correct directory, the build will fail with a message on missing dlls.
 * Altenative steps:
   1. Build the project copying into the build folder zlib1.dll, libpoppler-qt5.dll and libpoppler.dll from a working TeXstudio installation. That build may not run correctly but will generate a .exe file.
-  2. From the build folder, execute `C:\Qt\5.X.X\mingwXX_32\bin\windeployqt.exe .` from a PowerShell or cmd prompt (replace path with your own installation). You may need to add to PATH windows environmental variable the MinGW and compilers bin paths (`C:\Qt\5.X.X\mingwXX_32\bin` and `C:\Qt\Tools\mingwXXX_32\bin`).
+  2. From the build folder, execute `C:\Qt\5.X.X\mingwXX_32\bin\windeployqt.exe`. from a PowerShell or cmd prompt (replace path with your own installation). You may need to add to PATH windows environmental variable the MinGW and compilers bin paths (`C:\Qt\5.X.X\mingwXX_32\bin` and `C:\Qt\Tools\mingwXXX_32\bin`).
 This will resolve the Qt dll dependencies.
   3. Now build again or run from QtCreator
 
@@ -96,23 +96,23 @@ Mac
 
 On Mac you need to install homebrew.
 
-`/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+    /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 Then install some essential packages in the terminal:
 
-    `brew install qt5`
-    `brew install poppler`
-    `brew install pkg-config`
+    brew install qt5
+    brew install poppler
+    brew install pkg-config
 
 Next go to the TeXstudio source folder in the terminal:
 
-    `/usr/local/opt/qt5/bin/qmake texstudio.pro`
-    `make -j 4`
+    /usr/local/opt/qt5/bin/qmake texstudio.pro
+    make -j 4
 
-Alternatively you can use the ./BUILD.sh script (if the $PATH is set correctly, not by default). Now the texstudio.app should be in your source folder.
+Alternatively you can use the `./BUILD.sh` script (if the `$PATH` is set correctly, not by default). Now the texstudio.app should be in your source folder.
 
-For building the debug version, there seems to be an issue with Qt5UiTools. libQt5Uitools_debug.a is missing. A easy work-around is to copy libQt5Uitools.a to libQt5Uitools_debug.a.
+For building the debug version, there seems to be an issue with Qt5UiTools. `libQt5Uitools_debug.a` is missing. A easy work-around is to copy `libQt5Uitools.a` to `libQt5Uitools_debug.a`.
 
 Optional (if you want a DMG file to use on other computers running OSX 10.8)
 
-         `/usr/local/opt/qt5/bin/macdeployqt texstudio.app -dmg`
+     /usr/local/opt/qt5/bin/macdeployqt texstudio.app -dmg
