@@ -1041,3 +1041,30 @@ if (op>=0 && cl>=0){
 <img width=550 src=https://i.stack.imgur.com/QAp1x.gif>
 
 Tested with: TXS 2.12.11
+
+Repeat last citation
+----------------------------------------------------------
+This script finds the last usage of a "/cite" command and creates a new citation to the same reference.
+
+~~~~
+%SCRIPT
+var lineNo = cursor.lineNumber()
+while (lineNo > 0) {
+	splits = editor.text(lineNo).split("\\cite")
+	//loop to find last line with a citation:
+	if (splits.length > 1) {
+		// identify last citation
+		endingString = splits[splits.length - 1]
+		patt = /\{([^\}]*)\}/
+		var reference = endingString.match(patt)[1]
+		editor.write("\\citep{"+reference+"}")
+		lineNo = 0 
+	}
+	lineNo = lineNo - 1
+}
+~~~~
+
+
+Tested with: TXS 2.12.22
+
+
