@@ -49,6 +49,8 @@ Feel free to add your own scripts.
 - [Quoting a selection](#quoting-a-selection)
 - [Insert backslash and start completion with "§"](#insert-backslash-and-start-completion-with-)
 - [Selecting a string beginning with $ and ending with $](#selecting-a-string-beginning-with--and-ending-with-)
+- [Select the current section](#select-the-current-section)
+- [Repeat last citation](#repeat-last-citation)
 
 Trivial eval example
 --------------------
@@ -1068,3 +1070,71 @@ while (lineNo > 0) {
 Tested with: TXS 2.12.22
 
 
+
+Select the current section
+----------------------------------------------------------
+Highlight the subsection you are currently in. Add with shortcut Ctrl+M, Ctrl+S. Repeat call to select higher order (containing section, chapter, part, etc).
+
+~~~~
+%SCRIPT
+commands = ["\\part", 
+            "\\chapter",
+            "\\section",
+            "\\subsection",
+            "\\subsubsection",
+            "\\paragraph"];
+
+maxIndex=commands.length
+startL=0
+startN=0
+sectionName="\\part"
+
+if (cursor.selectedText().match(/^\\[a-z]{1,}/)) {
+	starter=cursor.selectedText().match(/^\\[a-z]{1,}/)[0]
+	if (commands.indexOf(starter) >= 0) {
+		maxIndex=commands.indexOf(starter)
+	}
+}
+
+while (!cursor.atStart()) {
+    cursor.movePosition(1, cursorEnums.PreviousWord)
+    if (cursor.nextChar() != '\\'.charCodeAt(0)) {
+        continue;
+    }
+    cursor.movePosition(1, cursorEnums.NextCharacter, cursorEnums.KeepAnchor);
+    cursor.movePosition(1, cursorEnums.EndOfWord, cursorEnums.KeepAnchor);
+    if (commands.indexOf(cursor.selectedText()) >= 0) {
+    if (commands.indexOf(cursor.selectedText()) < maxIndex) {
+        sectionName=cursor.selectedText()
+        cursor.movePosition(1, cursorEnums.PreviousWord)
+        startN=cursor.columnNumber()//anchorColumnNumber
+        startL=cursor.lineNumber()
+        break;
+    }}
+    cursor.movePosition(1, cursorEnums.PreviousWord)
+}
+cursor.movePosition(1, cursorEnums.NextWord, cursorEnums.KeepAnchor)
+
+// now select forwards for the end of section
+
+
+while (!cursor.atEnd()) {
+	cursor.movePosition(1, cursorEnums.NextWord, cursorEnums.KeepAnchor)
+	if (!cursor.selectedText().match(/\\[a-z]{1,}$/)) {
+		continue;
+	}
+	endTerm=cursor.selectedText().match(/\\[a-z]{1,}$/)[0]
+	if (commands.indexOf(endTerm) >= 0) {
+	if (commands.indexOf(endTerm) <= commands.indexOf(sectionName)) {
+		cursor.movePosition(1, cursorEnums.PreviousWord, cursorEnums.KeepAnchor)
+		endN=cursor.columnNumber()//anchorColumnNumber
+		endL=cursor.lineNumber()
+		break;
+	}}
+}
+
+editor.scrollToFirstLine(startL)
+~~~~
+
+
+Tested with: TXS 2.12.22
