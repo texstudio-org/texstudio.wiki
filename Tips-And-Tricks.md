@@ -35,6 +35,12 @@ The fullscreen mode can also be started by double-clicking on an empty area on t
 
 A cursor for simultaneous editing of multiple rows can be created by holding `<Ctrl>` and dragging the mouse vertically. You can also select blocks with `<Ctrl>+<Shift>` or create multiple cursor at arbitrary positions by holding `<Ctrl>+<Alt>` and clicking (not dragging) somewhere.
 
+Without the mouse, you can use `Ctrl+Alt` and `Up/Down` arrows keys to place multicursors.
+
+And for special use cases, there is Edit/Searching/Select All Matches, to create multi cursors after searching text with the search bar.
+
+Edit/Selection/Select All Occurrences is like Edit/Searching/Select All Matches, but for the current word (the one where the cursor is currently placed) rather than the search.
+There are also commands Edit/Selection/Also Select Next|Prev Occurrence to create multiple cursors to the next|prev occurrence of the current word.
 
 ## Tooltips and Context Menus
 
@@ -205,3 +211,21 @@ Alternatively if you have an older version of texlive you can use the following 
      \expandafter\@tempa\@filef@und
      \edef\Gin@ext{#1}}{}}%
 ```
+
+## Using TeXstudio for PDF presentations
+
+TeXstudio has advanced presentation features to show a presentation on one screen and additional information (like remaining time or following slides) on a second screen that is hidden from the audience. 
+
+- Switch to the windowed internal viewer and use  `Window / New Window` to create to two PDF viewer windowss
+
+- Enable `Configure / Synchronize multiple views` on both windows
+
+- Disable `View / Continuous` on both windows, so no partial pages are shown
+
+- On the window for the presenter choose `View / Grid / 1x1`, so only one page is shown, and `View / Presentation`
+
+- On the window for your own screen, choose which additional information to show:
+
+- - To show the current and next slides, choose `View / Grid / 2x1 and `View / Grid / Single Page Step`
+
+- - To show the remaining time, choose `Window / Show / Clock` and set the time with a right click on the bottom bar
