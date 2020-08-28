@@ -216,16 +216,16 @@ Alternatively if you have an older version of texlive you can use the following 
 
 TeXstudio has advanced presentation features to show a presentation on one screen and additional information (like remaining time or following slides) on a second screen that is hidden from the audience. 
 
-- Switch to the windowed internal viewer and use  `Window / New Window` to create to two PDF viewer windowss
+- Switch to the windowed internal viewer and use  `Window / New Window` to create two PDF viewer windows
 
 - Enable `Configure / Synchronize multiple views` on both windows
 
 - Disable `View / Continuous` on both windows, so no partial pages are shown
 
-- On the window for the presenter choose `View / Grid / 1x1`, so only one page is shown, and `View / Presentation`
+- On the window for the presenter choose `View / Grid / 1x1`, so only one page is shown, move it to the presenter screen and choose `View / Presentation`
 
 - On the window for your own screen, choose which additional information to show:
 
-- - To show the current and next slides, choose `View / Grid / 2x1 and `View / Grid / Single Page Step`
+- - To show the current and next slides, choose `View / Grid / 2x1` and `View / Grid / Single Page Step`
 
-- - To show the remaining time, choose `Window / Show / Clock` and set the time with a right click on the bottom bar
+- - To show the remaining time, choose `Window / Show / Clock` and set the time with a right click on the colored bottom bar
