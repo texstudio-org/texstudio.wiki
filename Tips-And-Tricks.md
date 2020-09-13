@@ -108,7 +108,7 @@ For more information on .cwl files see the corresponding section in the [user ma
 
 The auxiliary files created by LaTeX clutter there working directory. Aside from using `Tools -> Clean Auxiliary Files` for cleanup, you may want to have these files in a separate directory. This can be achieved in the following way:
 
-- Tell pdflatex to store the auxiliary files in another location using the option `-aux-directory=DIR`: For this you modify the pdflatex command at `Options -> Configure -> Commands`, e.g. by adding `-aux-directory=aux-files`.
+- Tell pdflatex to store the auxiliary files in another location using the MiKTeX-only option `-aux-directory=DIR`: For this you modify the pdflatex command at `Options -> Configure -> Commands`, e.g. by adding `-aux-directory=aux-files`. There is another option `-output-directory=DIR`, which exists in both TeX Live and MiKTeX and stores not only the auxiliary files but also the pdf file in specified directory.
 - Tell TXS to search for log files in this location by adding `./aux-files` at `Options -> Configure -> Build -> Build Options -> Additional Search Paths -> Log` (Advanced Options have to be enabled to configure this).
 - If you use bibtex, you have to modify the bibtex call to `bibtex.exe -include-directory=aux-files aux-files`
 - Similar for biber, you can change it to  `biber.exe % --output_directory=aux-files`
