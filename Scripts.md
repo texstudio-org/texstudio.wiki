@@ -2,7 +2,7 @@ This page will become a collection of user scripts which provides additional fea
 
 A description of the scripting language can be found in the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html#SECTION33c). Notice that the available Javascript functions may change in later TeXstudio releases.
 
-Txs has been expanded to download scripts/macros directly from [texstudio-macro](https://github.com/texstudio-org/texstudio-macro). The most concenient way for developers is to clone that repository, add macros and hand them in as pull-requests. Alternatively enhancement requests with attached macro files are welcome. Scripts on this wiki are less likely to be taken up in the repository.
+Txs has been expanded to download scripts/macros directly from [texstudio-macro](https://github.com/texstudio-org/texstudio-macro). The most convenient way for developers is to clone that repository, add macros and hand them in as pull-requests. Alternatively enhancement requests with attached macro files are welcome. Scripts on this wiki are less likely to be taken up in the repository.
 
 Feel free to add your own scripts.
 
