@@ -51,6 +51,7 @@ Feel free to add your own scripts.
 - [Selecting a string beginning with $ and ending with $](#selecting-a-string-beginning-with--and-ending-with-)
 - [Select the current section](#select-the-current-section)
 - [Repeat last citation](#repeat-last-citation)
+- [Wrap/Fill Paragraph To Maximum Line Length](#wrapfill-paragraph-to-maximum-line-length)
 
 Trivial eval example
 --------------------
@@ -1138,3 +1139,69 @@ editor.scrollToFirstLine(startL)
 
 
 Tested with: TXS 2.12.22
+
+Wrap/Fill Paragraph To Maximum Line Length
+----------------------------------------------------------
+If a selection is active, wraps the selection. Otherwise, wraps the text block at the current cursor position.
+Recommended keybinding: Alt+Q.
+
+~~~
+%SCRIPT
+// Script: Wrap-Paragraph
+//
+// Wraps paragraphs at word boundaries to lines of no more than given length.
+// If a selection is active, wraps the selection. Otherwise, wraps the text block
+// at the current cursor position.
+//
+// This functionality is usually bound to Alt+q
+
+var MAX_LINE_WIDTH = 80;
+
+function wrap_paragraph(s, line_width) {
+    // split into words
+    var words=s.split(/\s+/); 
+    var lines = [];
+
+    // form words into lines as strings
+    var length = 0;
+    var i = 0;
+    for (; i < words.length; i++) {
+        if( length + (i) + words[i].length >= line_width ) { 
+            lines.push(words.slice(0,i).join(" "));
+            words = words.slice(i);
+            i = -1;
+            length = 0;
+            continue;
+        }
+        length += words[i].length;
+    }
+    // ... and don't forget any partial last line
+    if ( length > 0) {
+        lines.push(words.slice(0,i).join(" "));
+    }
+ 
+    // form the resulting wrapped string
+    var result=lines.join("\n");
+
+    // To maintain whitespace to next block, restore any trailing newlines.
+    var match_crlf_suffix = /[\r\n]+$/.exec(s);
+    if (match_crlf_suffix !== null) {
+        result += match_crlf_suffix[0];
+    }
+
+    return result;
+}
+
+// if no selection is active, select the current text block
+if (!cursor.hasSelection()) {
+	cursor.movePosition(0,cursorEnums.StartOfBlock);
+	cursor.movePosition(0,cursorEnums.EndOfBlock,cursorEnums.KeepAnchor);	
+} 
+
+// Do it
+var wrapped = wrap_paragraph(cursor.selectedText(), MAX_LINE_WIDTH);
+editor.replaceSelectedText(wrapped);
+cursor.clearSelection();
+~~~
+
+Tested with TXS 3.1.0.
