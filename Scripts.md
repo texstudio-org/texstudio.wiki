@@ -1142,8 +1142,7 @@ Tested with: TXS 2.12.22
 
 Wrap/Fill Paragraph To Maximum Line Length
 ----------------------------------------------------------
-If a selection is active, wraps the selection. Otherwise, wraps the text block at the current cursor position.
-Recommended keybinding: Alt+Q.
+See [#1483](https://github.com/texstudio-org/texstudio/issues/1483)
 
 ~~~
 %SCRIPT
@@ -1153,7 +1152,12 @@ Recommended keybinding: Alt+Q.
 // If a selection is active, wraps the selection. Otherwise, wraps the text block
 // at the current cursor position.
 //
-// This functionality is usually bound to Alt+q
+// This functionality is usually bound to Alt+q.
+//
+// NOTE: TXS supports this out of the box via the menu item "Idefix/Hard Line Break...". You can
+// customize this script to tweak the behavior, and to invoke it immediately without clicking
+// through a dialog as when using the built-in version. 
+
 
 var MAX_LINE_WIDTH = 80;
 
