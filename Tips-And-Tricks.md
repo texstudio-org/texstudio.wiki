@@ -31,9 +31,9 @@ The Insert Graphic wizard allows to conveniently insert images in your document 
 The fullscreen mode can also be started by double-clicking on an empty area on the menubar. This is in analogy to double-click on the window title bar, which maximizes the window in most window managers. Currently, this feature is only working for the main window. (In Ubuntu Unity, Alt-f, the letter not a function key, restores the menu bar allowing an exit from fullscreen mode).
 
 
-## Column Editing
+## Column Editing/Multiple Cursors
 
-A cursor for simultaneous editing of multiple rows can be created by holding `<Ctrl>` and dragging the mouse vertically. You can also select blocks with `<Ctrl>+<Shift>` or create multiple cursor at arbitrary positions by holding `<Ctrl>+<Alt>` and clicking (not dragging) somewhere.
+A cursor for simultaneous editing of multiple rows can be created by holding `<Ctrl>+<Shift>` and dragging the mouse. You can also create multiple cursor at arbitrary positions by holding `<Ctrl>+<Alt>` and clicking (not dragging) somewhere.
 
 Without the mouse, you can use `Ctrl+Alt` and `Up/Down` arrows keys to place multicursors.
 
