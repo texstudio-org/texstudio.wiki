@@ -51,7 +51,7 @@ Feel free to add your own scripts.
 - [Selecting a string beginning with $ and ending with $](#selecting-a-string-beginning-with--and-ending-with-)
 - [Select the current section](#select-the-current-section)
 - [Repeat last citation](#repeat-last-citation)
-- [Wrap/Fill Paragraph To Maximum Line Length](#wrapfill-paragraph-to-maximum-line-length)
+- [Toggle Wrap/Fill Paragraph To Maximum Line Length](#toggle-wrapfill-paragraph-to-maximum-line-length)
 
 Trivial eval example
 --------------------
@@ -1140,17 +1140,19 @@ editor.scrollToFirstLine(startL)
 
 Tested with: TXS 2.12.22
 
-Wrap/Fill Paragraph To Maximum Line Length
+Toggle Wrap/Fill Paragraph To Maximum Line Length
 ----------------------------------------------------------
 See [#1483](https://github.com/texstudio-org/texstudio/issues/1483)
 
 ~~~
 %SCRIPT
-// Script: Wrap-Paragraph
+// Script: Toggle-Wrap-Paragraph
 //
 // Wraps paragraphs at word boundaries to lines of no more than given length.
 // If a selection is active, wraps the selection. Otherwise, wraps the text block
 // at the current cursor position.
+//
+// Repeated activation will toggle between wrapping/unwrapping the paragarph
 //
 // This functionality is usually bound to Alt+q.
 //
@@ -1158,19 +1160,19 @@ See [#1483](https://github.com/texstudio-org/texstudio/issues/1483)
 // customize this script to tweak the behavior, and to invoke it immediately without clicking
 // through a dialog as when using the built-in version. 
 
-
 var MAX_LINE_WIDTH = 80;
+var MAX_PAR_LINES = 100; // avoid infinite loop
 
 function wrap_paragraph(s, line_width) {
-    // split into words
+	// split into words
     var words=s.split(/\s+/); 
     var lines = [];
 
-    // form words into lines as strings
+	// form words into lines as strings
     var length = 0;
     var i = 0;
     for (; i < words.length; i++) {
-        if( length + (i) + words[i].length >= line_width ) { 
+        if( i> 0 && length + (i) + words[i].length >= line_width ) { 
             lines.push(words.slice(0,i).join(" "));
             words = words.slice(i);
             i = -1;
@@ -1179,33 +1181,69 @@ function wrap_paragraph(s, line_width) {
         }
         length += words[i].length;
     }
-    // ... and don't forget any partial last line
+	// ... and don't forget any partial last line
     if ( length > 0) {
         lines.push(words.slice(0,i).join(" "));
     }
  
-    // form the resulting wrapped string
+	// form the resulting wrapped string
     var result=lines.join("\n");
 
-    // To maintain whitespace to next block, restore any trailing newlines.
-    var match_crlf_suffix = /[\r\n]+$/.exec(s);
-    if (match_crlf_suffix !== null) {
-        result += match_crlf_suffix[0];
-    }
+	// To maintain whitespace to next block, restore any trailing newlines.
+	var match_crlf_suffix = /[\r\n]+$/.exec(s);
+	if (match_crlf_suffix !== null) {
+		result += match_crlf_suffix[0];
+	}
 
-    return result;
+	return result;
+} 
+
+function SelectParagraph() {
+	/* cursorEnums.StartOfBlock misbehaves when text contains 
+       math environments. So we implement this functionality explicitly.
+	*/
+	cursor.movePosition(1,cursorEnums.StartOfLine); 
+	for (var i =0; i < MAX_PAR_LINES && ! cursor.atStart() ; i++) { 
+		if( editor.text(cursor.lineNumber()) === "") { 
+			break;
+		}
+		cursor.movePosition(1,cursorEnums.PreviousLine);
+		cursor.movePosition(1,cursorEnums.StartOfLine)
+	}
+	cursor.movePosition(1, cursorEnums.NextLine);
+	var start_line = cursor.lineNumber(); 
+	
+	for (var i =0; i < MAX_PAR_LINES ; i++) {
+		if( "" ===  editor.text(cursor.lineNumber())) { 
+			break;
+		}
+		cursor.movePosition(1,cursorEnums.NextLine);
+	}
+	cursor.movePosition(1, cursorEnums.PreviousLine);
+	var end_line = cursor.lineNumber();
+	
+	cursor.moveTo(start_line, 0); 
+	cursor.movePosition(end_line-start_line, cursorEnums.NextLine,cursorEnums.KeepAnchor); 
+	cursor.movePosition(1, cursorEnums.EndOfLine,cursorEnums.KeepAnchor); 
 }
 
 // if no selection is active, select the current text block
 if (!cursor.hasSelection()) {
-	cursor.movePosition(0,cursorEnums.StartOfBlock);
-	cursor.movePosition(0,cursorEnums.EndOfBlock,cursorEnums.KeepAnchor);	
+	SelectParagraph();
 } 
 
 // Do it
+var original_text = cursor.selectedText();
 var wrapped = wrap_paragraph(cursor.selectedText(), MAX_LINE_WIDTH);
-editor.replaceSelectedText(wrapped);
-cursor.clearSelection();
+
+if (original_text == wrapped) {
+	editor.replaceSelectedText(wrapped.replace(/\n/g," "));
+} else {
+	editor.replaceSelectedText(wrapped);
+}
+
+cursor.clearSelection(); 
+
 ~~~
 
 Tested with TXS 3.1.0.
