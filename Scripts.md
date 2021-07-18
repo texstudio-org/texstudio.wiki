@@ -844,6 +844,8 @@ As LaTeX content use:
     title = title.replace(/[üùúûũ]/gi,"u");
     title = title.replace(/[ç]/gi,"c");
     title = title.replace(/\W/gi,"-").toLowerCase();
+    // remove ending dash
+    title = title.replace(/-$/, '');
     // get long type
     type = matches[2];
 
