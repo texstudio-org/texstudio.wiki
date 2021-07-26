@@ -22,7 +22,7 @@ For Programmers and Contributors
 
 Screenshots
 --------------------------------
-There are know active screenshots below here.
+There are no active screenshots below here.
 
 [[project_screenshots]]
 [[project_admins]]
