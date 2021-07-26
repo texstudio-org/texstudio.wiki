@@ -198,3 +198,7 @@ Also, the concept hasn't made it yet to some elements of the user-interface.
 For example, the structure view is still file-based.
 But it is planned to provide a project-view of the outline.
 
+What is the last version of TexStudio to support Windows 32-bit?
+=============
+
+version 2.12.22. See [Release 2.12.22](https://github.com/texstudio-org/texstudio/releases/tag/2.12.22)
