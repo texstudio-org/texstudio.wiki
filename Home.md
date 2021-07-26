@@ -11,7 +11,7 @@ For Users
 - For general information on the usage and configuration, see the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html).
 
 
-For Programmers and Contributers
+For Programmers and Contributors
 --------------------------------
 
 - [[Compiling]]
