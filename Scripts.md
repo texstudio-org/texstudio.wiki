@@ -52,6 +52,7 @@ Feel free to add your own scripts.
 - [Select the current section](#select-the-current-section)
 - [Repeat last citation](#repeat-last-citation)
 - [Toggle Wrap/Fill Paragraph To Maximum Line Length](#toggle-wrapfill-paragraph-to-maximum-line-length)
+- [Collapse all tikzpicture elements](#collapse-all-tikzpicture-elements)
 
 Trivial eval example
 --------------------
@@ -1249,3 +1250,22 @@ cursor.clearSelection();
 ~~~
 
 Tested with TXS 3.1.0.
+
+Collapse all *tikzpicture* elements
+----------------------------------------------------------
+See [#1729](https://github.com/texstudio-org/texstudio/issues/1729)
+
+~~~
+%SCRIPT
+envname = "tikzpicture";
+
+lines = editor.document().textLines();
+for (var i=0; i<lines.length; i++) {
+    l = lines[i];
+    if (l.indexOf("\\begin{" + envname + "}")>-1) {
+			editor.document().collapse(i);
+    }
+}
+~~~
+
+Tested with TXS 3.1.2 / 4.0.0
