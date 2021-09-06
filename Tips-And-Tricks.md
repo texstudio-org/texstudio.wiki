@@ -6,7 +6,7 @@ We encourage users to contribute and write down, what they deem interesting for 
 
 Dark mode support is currently worked on.
 The development version provides a set-up for syntax highlighting colors.
-Other schemes can be found [here](https://robjhyndman.com/hyndsight/dark-themes-for-writing/) and [here](https://tex.stackexchange.com/questions/108315/how-can-i-set-a-dark-theme-in-texstudio).
+Other schemes can be found [here](https://robjhyndman.com/hyndsight/dark-themes-for-writing/), [here](https://tex.stackexchange.com/questions/108315/how-can-i-set-a-dark-theme-in-texstudio) and [here](https://github.com/hasecilu/Dark-TeXstudio).
 The profiles to import should be changed from `[formats]` to `[formatsDark]`.
 
 
