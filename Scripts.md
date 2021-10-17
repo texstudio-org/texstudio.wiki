@@ -776,8 +776,7 @@ This script periodically saves all open documents under a new name (uses the \_b
     };
 
     function SaveDocument(i, Document) {
-        var CurEditor = Document.editorView.editor;
-        var CurFileName = CurEditor.fileName();
+        var CurFileName = Document.fileName;
         if (Debug) { alert('i='+i+' FileName='+CurFileName) };
         var newName = CurFileName.replace(/.tex$/, '_bak.tex');
         if (Debug) { alert('i='+i+' newName='+newName) };
