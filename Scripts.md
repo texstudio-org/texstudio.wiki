@@ -783,7 +783,7 @@ This script periodically saves all open documents under a new name (uses the \_b
         if (DoSave) { writeFile(newName, CurEditor.text()); };
     };
 
-Tested with: TXS 2.7
+Tested with: TXS 4.0.2
 
 Protecting Capitalization of BibTeX Titles
 ------------------------------------------
