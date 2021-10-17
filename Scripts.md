@@ -780,7 +780,7 @@ This script periodically saves all open documents under a new name (uses the \_b
         if (Debug) { alert('i='+i+' FileName='+CurFileName) };
         var newName = CurFileName.replace(/.tex$/, '_bak.tex');
         if (Debug) { alert('i='+i+' newName='+newName) };
-        if (DoSave) { writeFile(newName, CurEditor.text()); };
+        if (DoSave) { writeFile(newName, Document.text()); };
     };
 
 Tested with: TXS 4.0.2
