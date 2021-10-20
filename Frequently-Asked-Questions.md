@@ -8,7 +8,7 @@ Therefore it's hard to predict release dates.
 If you are interested in the latest features, you can try a development version (no warranty for stability and correctness).
 
 We provide development snapshots with every commit.
-For [OSX](https://bintray.com/sunderme/texstudio/texstudio-osx#files) and [windows](https://bintray.com/sunderme/texstudio/texstudio-win#files) builds are provided on bintray.com. For Ubuntu a [development ppa](https://launchpad.net/~sunderme/+archive/ubuntu/texstudio-daily) is set up.
+They are available under [actions](https://github.com/texstudio-org/texstudio/actions/workflows/cd.yml). Be aware that only logged-in users see the artifacts. For Ubuntu a [development ppa](https://launchpad.net/~sunderme/+archive/ubuntu/texstudio-daily) is set up.
 Linux users can easily [compile TXS](https://github.com/texstudio-org/texstudio/wiki/Compiling) themselves.
 
 
