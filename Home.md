@@ -1,6 +1,6 @@
 ### TeXstudio 4.0.1 (Stable Version)
 
-<a href="https://linkify.me/ShISGgI"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/ShISGgI">TeXstudio for Windows</a>
+<a href="https://github.com/texstudio-org/texstudio/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/texstudio-org/texstudio/releases">TeXstudio for Windows</a>
 
 <a href="https://github.com/texstudio-org/texstudio/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/texstudio-org/texstudio/releases">TeXstudio for Mac</a>
 
