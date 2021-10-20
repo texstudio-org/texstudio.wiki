@@ -768,10 +768,10 @@ This script periodically saves all open documents under a new name (uses the \_b
 
     function SaveAllDocuments(){
         if (Debug) { alert('SaveAllDocuments called') };
-        var NumOfDocs = documents.length;
+        var NumOfDocs = documentsManager.documents.length;
         if (Debug) { alert('NumOfDocs='+NumOfDocs) };
         for (var i = 0; i < NumOfDocs; i++) {
-            SaveDocument(i, documents[i]);
+            SaveDocument(i, documentsManager.documents[i]);
         };
     };
 
