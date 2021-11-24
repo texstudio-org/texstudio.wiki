@@ -48,7 +48,7 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
 
 ### Setting-up
 -    Clone texstudio: ```git clone https://github.com/texstudio-org/texstudio.git```
--    run qmake: ```cd texstudio;qmake texstudio.pro```
+-    run qmake: ```cd texstudio;qmake texstudio.pro MXE=1```
 
 ### Compile
 -    in texstudio: ```make -j 8```
