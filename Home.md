@@ -19,8 +19,5 @@ For Programmers and Contributors
 
 Screenshots
 --------------------------------
-There are no active screenshots below here.
 
-[[project_screenshots]]
-[[project_admins]]
-[[download_button]]
+
