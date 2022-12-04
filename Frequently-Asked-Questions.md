@@ -188,7 +188,7 @@ You can also search in the project context.
 
 Of course, there's one limitation for the automatic creation of the project tree.
 TXS has to load and parse all relevant files.
-Either you have to have them open in TXS, or you can activate `Options -> Editor -> Automatically load included files`. This option is disabled by default because it might affect loading times in very large project (still to be evaluated). For normal-size projects it should be fine and we recommend to activate it.
+Either you have to have them open in TXS, or you can activate `Options -> Editor -> Automatically load included files`. This option is enabled by default.
 With that options, it's sufficient to have the root file open, and TXS will parse all project information in the background.
 
 We feel that the implicit project is a simplification for the user, because you don't have to bother with configuring a project.
