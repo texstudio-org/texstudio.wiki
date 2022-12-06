@@ -5,7 +5,7 @@ For Users
 - [[Tips and Tricks]]
 - Collection of [[Scripts]] to extend TeXstudio.
 - Collection of [[Word Lists and Dictionaries]] to improve your texts.
-- For general information on the usage and configuration, see the [User Manual](http://texstudio.sourceforge.net/manual/current/usermanual_en.html).
+- For general information on the usage and configuration, see the [User Manual](https://texstudio-org.github.io/getting_started.html).
 
 
 For Programmers and Contributors
