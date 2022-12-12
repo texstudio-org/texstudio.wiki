@@ -52,10 +52,10 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
                    mkdir build
                    cd build
                    cmake ..
-                   cmake --build .```
+                   ```
 
 ### Compile
--    in texstudio: ```make -j 8```
+-    in texstudio: ```cmake --build . --parallel``
 
 ### Start
 -    in texstudio: ```./texstudio```
