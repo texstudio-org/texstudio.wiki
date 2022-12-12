@@ -57,7 +57,7 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
 
 
 ### Compile
--    in texstudio: ```cmake --build . --parallel```
+-    in texstudio/build: ```cmake --build . --parallel```
 
 ### Start
 -    in texstudio: ```./texstudio```
