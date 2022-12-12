@@ -72,13 +72,16 @@ After installing the development versions of Qt, Poppler and Phonon (latter two 
 
 ### Ubuntu
 
-The following was reported to download and compile the TXS 2.6.6 Version under Ubuntu 12.04 (when newer versions of TXS are released this will probably also work when exchanging the version numbers below with the most recent ones):
+The following was reported to download and compile the TXS 4.4.1 Version under Ubuntu 18.04 (when newer versions of TXS are released this will probably also work when exchanging the version numbers below with the most recent ones):
 
-    apt-get install qtbase5-dev qt5-default qt5-qmake libqt5svg5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libpoppler-qt5-dev libpoppler-cpp-dev pkg-config zlib1g-dev git
+    apt-get install qtbase5-dev qt5-default qt5-qmake libqt5svg5-dev qtdeclarative5-dev qttools5-dev libqt5svg5-dev libpoppler-qt5-dev libpoppler-cpp-dev pkg-config zlib1g-dev libquazip5-dev git cmake
     git clone https://github.com/texstudio-org/texstudio.git
     cd texstudio
-    qmake
-    make -j 8
+    mkdir build
+    cd build
+    cmake ..
+    cmake --build . 
+    cmake --build . -t install (optional)
 
 Mac
 ---
