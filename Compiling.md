@@ -48,14 +48,16 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
 
 ### Setting-up
 -    Clone texstudio: ```git clone https://github.com/texstudio-org/texstudio.git```
--    run cmake: ```cd texstudio
+-    run cmake: 
+
+                   cd texstudio
                    mkdir build
                    cd build
                    cmake ..
-                   ```
+
 
 ### Compile
--    in texstudio: ```cmake --build . --parallel``
+-    in texstudio: ```cmake --build . --parallel```
 
 ### Start
 -    in texstudio: ```./texstudio```
