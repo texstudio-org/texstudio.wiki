@@ -155,13 +155,12 @@ If you want to update your TeXstudio installation independently of the update sc
 
 Head over to the [opensuse homepage](https://software.opensuse.org/download/package?project=home:jsundermeyer&package=texstudio) and select the distribution you are using. Depending on your choice, you will be presented with instructions on how to manually integrate the repository into your system.  In some cases, you might have to [use apt-pinning](https://wiki.debian.org/AptPreferences).
 
-For Ubuntu Trusty Tahr (14.04) you would enter a command along this line into your terminal:
+For Ubuntu use the PPA:
 <code>
-sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:/jsundermeyer/xUbuntu_14.04/ /' >> /etc/apt/sources.list.d/owncloud.list"
-wget http://download.opensuse.org/repositories/home:/jsundermeyer/xUbuntu_14.04/Release.key
-sudo apt-key add - < Release.key
-sudo apt-get update
-sudo apt-get install texstudio
+Uninstall texstudio provided by Ubuntu.
+sudo add-apt-repository ppa:sunderme/texstudio
+sudo apt update
+sudo apt install texstudio
 </code>
 
 I cannot type certain characters on my keyboard that involve AltGr on Windows
