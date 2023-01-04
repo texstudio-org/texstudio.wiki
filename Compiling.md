@@ -94,25 +94,40 @@ Mac
 
 ### Overview
 
-Compilation on OSX is basically broken as brew deliberately broke the poppler package.
+Compilation on OSX is more complicated than necessary as brew deliberately broke the poppler package.
 
-~~On Mac you need to install homebrew.~~
+### Install homebrew.
 
-~~/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"~~
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-~~Then install some essential packages in the terminal:~~
+Then install some essential packages in the terminal:
 
-~~brew install qt~~
-~~brew install poppler~~
-~~brew install pkg-config~~
+brew install qt
+brew install cairo fontconfig freetype gettext jpeg libpng libtiff little-cms2 nspr nss openjpeg
+brew install cmake pkg-config
 
-~~Next go to the TeXstudio source folder in the terminal:~~
+### Build poppler from source
 
-~~/usr/local/opt/qt6/bin/qmake texstudio.pro~~
-~~make -j 4~~
+Load source from https://poppler.freedesktop.org
+unpack source
+In poppler source folder
 
-~~Alternatively you can use the `./BUILD.sh` script (if the `$PATH` is set correctly, not by default). Now the texstudio.app should be in your source folder.~~
+```
+mkdir build
+cd build
+cmake ..
+cmake --build . --parallel
+cmake --build . -t install
+```
+### Build TeXstudio
+Next go to the TeXstudio source folder in the terminal:
 
-~~Optional (if you want a DMG file to use on other computers running the same OSX version)~~
+```
+mkdir build
+cmake ..
+cmake --build . --parallel
+```
 
-~~/usr/local/opt/qt6/bin/macdeployqt texstudio.app -dmg~~
+Optional (if you want a DMG file to use on other computers running the same OSX version)
+
+/usr/local/opt/qt6/bin/macdeployqt texstudio.app -dmg
