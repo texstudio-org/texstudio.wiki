@@ -44,7 +44,7 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
 
 ### Prerequisites
 -   Install [MSYS2](https://www.msys2.org)
--   start msys2 commandline and install necessary packages: ```pacman -Syu  git make mingw-w64-x86_64-toolchain mingw-w64-x86_64-qt6-base mingw-w64-x86_64-poppler mingw-w64-x86_64-poppler-qt6  mingw-w64-x86_64-qt6-declarative mingw-w64-x86_64-qt6-svg mingw-w64-x86_64-qt6-5compat  mingw-w64-x86_64-qt6-tools mingw-w64-x86_64-quazip-qt6 mingw-w64-x86_64-hunspell mingw-w64-x86_64-nsis zip unzip mingw-w64-x86_64-cmake```
+-   start msys2 commandline and install necessary packages: ```pacman -Syu  git make mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-poppler mingw-w64-ucrt-x86_64-poppler-qt6  mingw-w64-ucrt-x86_64-qt6-declarative mingw-w64-ucrt-x86_64-qt6-svg mingw-w64-ucrt-x86_64-qt6-5compat  mingw-w64-ucrt-x86_64-qt6-tools mingw-w64-ucrt-x86_64-quazip-qt6 mingw-w64-ucrt-x86_64-hunspell mingw-w64-ucrt-x86_64-cmake```
 
 ### Setting-up
 -    Clone texstudio: ```git clone https://github.com/texstudio-org/texstudio.git```
