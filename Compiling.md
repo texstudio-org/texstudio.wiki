@@ -93,10 +93,9 @@ Compiling on Linux is very easy, because you can find all needed libraries in yo
 
 After installing the development versions of Qt, Poppler and Phonon (latter two optionally), there are various ways to compile it:
 
--   You can call "qmake; make" and "make install" to install it
+-   You can call "mkdir build;cd build;cmake ..;cmake --build ." and "cmake --build . -t install" to install it
 -   Or you can call "./BUILD.sh"
--   Or you can open texstudio.pro in Qt Creator and build it there
--   Or you can use a compile tool of your distribution, if it provides one
+-   Or you can open `CMakeLists.txt` in Qt Creator and build it there
 
 ### Ubuntu
 
