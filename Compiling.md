@@ -7,7 +7,7 @@ You need the following libraries to compile TeXstudio:
 
 -   Qt (Qt 6.2.x version is recommended). However it should work with Qt \>= 5.9. 
 -   Poppler, if you want to use the internal pdf viewer
--   Phonon, if you want to watch movies in the internal pdf viewer
+-   QtMultimedia, if you want to watch movies in the internal pdf viewer
 
 You can set the path to the libraries by passing `INCLUDEPATH=<your path> LIBS=<your path>` to qmake
 
