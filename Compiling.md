@@ -9,8 +9,6 @@ You need the following libraries to compile TeXstudio:
 -   Poppler, if you want to use the internal pdf viewer
 -   QtMultimedia, if you want to watch movies in the internal pdf viewer
 
-You can set the path to the libraries by passing `INCLUDEPATH=<your path> LIBS=<your path>` to qmake
-
 Windows
 -------
 There two ways of compiling txs on windows which are simple.
