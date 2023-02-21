@@ -20,19 +20,17 @@ The second method uses MSYS2 which allows a complete build but using qtcreator f
 ## Method 1: Qt SDK
 ### Prerequisites
 
--   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 6.2.x). Install "Desktop MinW32" and "Qt5 Compatibility Module".
+-   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 6.4.x). Install "Desktop MinW32" and "Qt5 Compatibility Module".
 -   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`.
 
 ### Setting up
 
-When you open texstudio.pro for the first time in QtCreator, it will ask you for the targets. The default settings are fine. This creates a debug and a relase target.
-
-In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW=1".
+When you open `CMakeLists.txt` for the first time in QtCreator, it will ask you for the targets. The default settings are fine. This creates a debug and a release target.
 
 ### Compile
 
 -   Start QtCreator.
--   Open texstudio.pro
+-   Open `CMakeLists.txt`
 -   Optionally change the target (debug/release).
 -   Build texstudio. (Strg+B in Qt Creator)
 
@@ -63,6 +61,30 @@ In qmake setting, the additional argument needs to be set to "NO_POPPLER_PREVIEW
 -    in texstudio: ```./texstudio```
 -    you can run gdb to get better backtraces but the crash handler should also be capable of delivering better backtraces. It is probably possible to use qtcreator with this set-up, but that has not been tried.
 
+## Method 3: vcpkg
+vcpkg allows debug builds with poppler which can be debugged in qtcreator.
+
+### Prerequisites
+-   Install [vcpkg](https://vcpkg.io/en/index.html)
+-   install necessary packages: ```vcpkg.exe install poppler[qt]:x64-windows qtbase:x64_windows qtdeclarative:x64-windows qtsvg:x64-windows qt5compat:x64-windows qttools:x64_windows quazip:x64-windows hunspell:x64-windows```
+
+### Setting-up
+-    Clone texstudio: ```git clone https://github.com/texstudio-org/texstudio.git```
+-    run cmake: 
+
+                   cd texstudio
+                   mkdir build
+                   cd build
+                   cmake .. -DCMAKE_TOOLCHAIN_FILE=[path to vcpkg]/scripts/buildsystems/vcpkg.cmake 
+
+
+### Compile
+-    in texstudio/build: ```cmake --build .```
+
+### Start
+-    deploy dependencies with ```[path to vcpkg]/installed/x64-windows/tools/Qt6/bin/windeployqt``` or ```windeployqt.debug.bat```for debug builds
+-    in texstudio: ```./texstudio```
+-    You can run and debug texstudio with qtcreator
 
 Linux
 -----
