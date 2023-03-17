@@ -362,7 +362,7 @@ When typing !mabc  (ends with space), the following is generated:
 \end{multicols}"
 ~~~~
 
-**Trigger:** !m(\S)\s
+**Trigger:** !m(\S+)\s
 ~~~~
 %SCRIPT
 env = triggerMatches[1]
