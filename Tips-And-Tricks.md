@@ -216,3 +216,17 @@ TeXstudio has advanced presentation features to show a presentation on one scree
 - - To show the current and next slides, choose `View / Grid / 2x1` and `View / Grid / Single Page Step`
 
 - - To show the remaining time, choose `Window / Show / Clock` and set the time with a right click on the colored bottom bar
+
+## Log files created from previews
+
+A [*preview*](https://texstudio-org.github.io/viewing.html#preview) creates temporary files. You can browse these files by navigating to the folder
+for temporary files. TeXstudio supports loading .log files. Thus you better work with the .log file as described
+above. Just copy the file name without extension from the [*messages panel*](https://texstudio-org.github.io/getting_started.html#start-texstudio)
+to the clipboard, select `File/Open...`, then navigate to the folder for temporary files and use the clipboard
+for entering the log file name (don't forget to add file extension .log). After you have confirmed loading the
+file switch to the log panel in the messages pane. %tmp% may be used as a shortcut for the folder for temporary
+files (depending on OS used).
+
+![Message Preview process started](https://github.com/texstudio-org/texstudio/assets/14033169/88da2a9b-b544-4d9c-84f7-8c5ccaa6965b)
+
+![Select temporary log file](https://github.com/texstudio-org/texstudio/assets/14033169/97087127-0504-4b3f-861e-710a5229c11d)
