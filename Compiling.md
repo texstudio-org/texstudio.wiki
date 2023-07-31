@@ -122,9 +122,11 @@ Compilation on OSX is more complicated than necessary as brew deliberately broke
 
 Then install some essential packages in the terminal:
 
+```
 brew install qt
 brew install cairo fontconfig freetype gettext jpeg libpng libtiff little-cms2 nspr nss openjpeg
 brew install cmake pkg-config
+```
 
 ### Build poppler from source
 
