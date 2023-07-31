@@ -118,7 +118,9 @@ Compilation on OSX is more complicated than necessary as brew deliberately broke
 
 ### Install homebrew.
 
+```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
 
 Then install some essential packages in the terminal:
 
