@@ -53,6 +53,7 @@ Feel free to add your own scripts.
 - [Repeat last citation](#repeat-last-citation)
 - [Toggle Wrap/Fill Paragraph To Maximum Line Length](#toggle-wrapfill-paragraph-to-maximum-line-length)
 - [Collapse all tikzpicture elements](#collapse-all-tikzpicture-elements)
+- [ChatGPT for TeXstudio](#chatgpt-for-texstudio)
 
 Trivial eval example
 --------------------
@@ -1268,3 +1269,8 @@ for (var i=0; i<lines.length; i++) {
 ~~~
 
 Tested with TXS 3.1.2 / 4.0.0
+
+ChatGPT for TeXstudio
+----------------------------------------------------------
+
+[Github repo](https://github.com/icarecti/chatgpt_macro_for_texstudio)
