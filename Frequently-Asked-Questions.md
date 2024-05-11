@@ -193,9 +193,6 @@ With that options, it's sufficient to have the root file open, and TXS will pars
 We feel that the implicit project is a simplification for the user, because you don't have to bother with configuring a project.
 While it works very well for the majority of cases, there might still be problems with very complex configurations.
 In that case, feel free to file a bug report.
-Also, the concept hasn't made it yet to some elements of the user-interface.
-For example, the structure view is still file-based.
-But it is planned to provide a project-view of the outline.
 
 What is the last version of TexStudio to support Windows 32-bit?
 =============
