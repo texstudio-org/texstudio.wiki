@@ -12,7 +12,7 @@
 * tooltip may show black text on black background
     * see [issue](https://github.com/texstudio-org/texstudio/issues/3636)
     * this is a qt6.7 issue
-    * workaround ?
+    * workaround: set options/general/style -> windows or fusion
     * solution: hopefully fixed in next qt version
 * prefer previous visual style
     * see [issue](https://github.com/texstudio-org/texstudio/issues/3643)
