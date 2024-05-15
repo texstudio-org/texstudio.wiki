@@ -139,7 +139,7 @@ In poppler source folder
 ```
 mkdir build
 cd build
-cmake ..
+cmake .. -DENABLE_UNSTABLE_API_ABI_HEADERS=ON
 cmake --build . --parallel
 cmake --build . -t install
 ```
