@@ -5,10 +5,11 @@
 * The dock widget can't scroll when too many docks are present
     * see [issue](https://github.com/texstudio-org/texstudio/issues/3637)
     * work-around: 
-      * change option/general/style to fusion
+      * change option/general/style to fusion (mainly if the screen is small, no necessary for larger screens)
       * execute menu: view/show/reset sidepanel
       * double click on window title bar for window resize
       * reduce number of visible docks (menu view/show/...)
+      * it maybe necessary to explicit call options/save current settings
     * docks can be hidden (menu view/show/...)
 
 ## win
