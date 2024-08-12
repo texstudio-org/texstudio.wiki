@@ -22,3 +22,5 @@
 * prefer previous visual style
     * see [issue](https://github.com/texstudio-org/texstudio/issues/3643)
     * set options/general/style -> windows or fusion
+* Qt Platform plugin could not be initialized
+    * `QT_PLUGIN_PATH` environment variable is probably set wrongly, see https://github.com/texstudio-org/texstudio/issues/3755
