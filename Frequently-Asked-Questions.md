@@ -198,3 +198,7 @@ What is the last version of TexStudio to support Windows 32-bit?
 =============
 
 version 2.12.22. See [Release 2.12.22](https://github.com/texstudio-org/texstudio/releases/tag/2.12.22)
+
+Can't run TeXStudio under macOS ?
+=============
+Follow instructions from [Apple](https://support.apple.com/guide/mac-help/apple-cant-check-app-for-malicious-software-mchleab3a043/mac)
