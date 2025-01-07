@@ -1,9 +1,16 @@
-# TeXstudio 4.8.1
+# TeXstudio 4.8.6
 
 ## OSX
 
 * The dock widget can't scroll when too many docks are present
     * see [issue](https://github.com/texstudio-org/texstudio/issues/3637)
+    * txs automatically falls back to Fusion style if the screen height is <= 900 pixel
+    * to avoid the fallback, you can add a key in texstudio.ini
+      ```
+         [texmaker]
+         Editor\Disable_OSX_DockFallback=true
+      ``` 
+
     * work-around: 
       * change option/general/style to fusion (mainly if the screen is small, no necessary for larger screens)
       * execute menu: view/show/reset sidepanel
