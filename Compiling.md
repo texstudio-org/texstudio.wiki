@@ -96,7 +96,21 @@ After installing the development versions of Qt, Poppler and Phonon (latter two 
 -   Or you can call "./BUILD.sh"
 -   Or you can open `CMakeLists.txt` in Qt Creator and build it there
 
-### Ubuntu
+### Ubuntu (>=23.10)
+
+The following was reported to download and compile the TXS 4.4.1 Version under Ubuntu 18.04 (when newer versions of TXS are released this will probably also work when exchanging the version numbers below with the most recent ones):
+
+    apt-get install qt6-base-dev qt6-svg-dev qt6-declarative-dev qt6-tools-dev libpoppler-qt6-dev libpoppler-cpp-dev pkg-config zlib1g-dev libquazip1-qt6-dev git cmake
+    git clone https://github.com/texstudio-org/texstudio.git
+    cd texstudio
+    mkdir build
+    cd build
+    cmake ..
+    cmake --build . 
+    cmake --build . -t install (optional)
+
+
+### Ubuntu (<23.10)
 
 The following was reported to download and compile the TXS 4.4.1 Version under Ubuntu 18.04 (when newer versions of TXS are released this will probably also work when exchanging the version numbers below with the most recent ones):
 
