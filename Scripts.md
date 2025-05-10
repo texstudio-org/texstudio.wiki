@@ -54,6 +54,7 @@ Feel free to add your own scripts.
 - [Toggle Wrap/Fill Paragraph To Maximum Line Length](#toggle-wrapfill-paragraph-to-maximum-line-length)
 - [Collapse all tikzpicture elements](#collapse-all-tikzpicture-elements)
 - [ChatGPT for TeXstudio](#chatgpt-for-texstudio)
+- [Replace character with placeholders](#replace-character-with-placeholders)
 
 Trivial eval example
 --------------------
