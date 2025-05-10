@@ -1274,3 +1274,20 @@ ChatGPT for TeXstudio
 ----------------------------------------------------------
 
 [Github repo](https://github.com/icarecti/chatgpt_macro_for_texstudio)
+
+Replace character with placeholders
+----------------------------------------------------------
+This script converts every "•" character (or whatever you want modifying the script) in a placeholder. One can then write simple commands like x_{•} everywhere, launch the script and proceed to fill every subscript by just going from one to the other with Tab.
+See also [issue 4064](https://github.com/texstudio-org/texstudio/issues/4064#issuecomment-2868714406)
+~~~
+options = "g"
+Line = cursor.lineNumber();
+scope = new QDocumentCursor(editor.document(), Line - 10, 0, Line + 10)
+Num = editor.search("•", options, scope);
+for(let i = 0; i < Num; i++){
+editor.find("•", true, false, false, false);
+cursor.deletePreviousChar();
+editor.insertSnippet("%<1%>");
+}
+app.simulateKeyPress("Esc");
+~~~
