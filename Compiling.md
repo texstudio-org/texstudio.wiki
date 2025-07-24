@@ -64,7 +64,7 @@ vcpkg allows debug builds with poppler which can be debugged in qtcreator.
 
 ### Prerequisites
 -   Install [vcpkg](https://vcpkg.io/en/index.html)
--   install necessary packages: ```vcpkg.exe install poppler[qt]:x64-windows qtbase:x64-windows qtdeclarative:x64-windows qtsvg:x64-windows qt5compat:x64-windows qttools:x64_windows hunspell:x64-windows```
+-   install necessary packages: ```vcpkg.exe install poppler[qt]:x64-windows qtbase:x64-windows qtdeclarative:x64-windows qtsvg:x64-windows qt5compat:x64-windows qttools:x64-windows hunspell:x64-windows```
 
 (quazip:x64-windows needs to be enhanced to use qt6 ... open )
 ### Setting-up
