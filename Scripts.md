@@ -55,6 +55,7 @@ Feel free to add your own scripts.
 - [Collapse all tikzpicture elements](#collapse-all-tikzpicture-elements)
 - [ChatGPT for TeXstudio](#chatgpt-for-texstudio)
 - [Replace character with placeholders](#replace-character-with-placeholders)
+- [Automatically open pdf when loading tex files](#automatically-show-pdf-when-opening-tex-files)
 
 Trivial eval example
 --------------------
@@ -1293,8 +1294,6 @@ editor.insertSnippet("%<1%>");
 app.simulateKeyPress("Esc");
 ~~~
 
-Tested with 4.8.9
-
 Automatically show pdf when opening tex files
 ----------------------------------------------------------
 
@@ -1303,3 +1302,5 @@ Trigger: `?load-file`
 ~~~
 buildManager.runCommand(\"txs:///view-pdf\",editor.fileInfo())
 ~~~
+
+Tested with 4.8.9
