@@ -1292,3 +1292,14 @@ editor.insertSnippet("%<1%>");
 }
 app.simulateKeyPress("Esc");
 ~~~
+
+Tested with 4.8.9
+
+Automatically show pdf when opening tex files
+----------------------------------------------------------
+
+Trigger: `?load-file` 
+
+~~~
+buildManager.runCommand(\"txs:///view-pdf\",editor.fileInfo())
+~~~
