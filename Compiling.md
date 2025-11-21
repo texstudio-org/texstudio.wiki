@@ -36,6 +36,9 @@ When you open `CMakeLists.txt` for the first time in QtCreator, it will ask you 
 
 -   Start texstudio.exe (Strg+R in Qt Creator)
 
+### Important notice
+This set-up does not allow for compiling poppler, hence no internal pdf viewer can be built.
+
 ## Method 2: MSYS2
 
 ### Prerequisites
