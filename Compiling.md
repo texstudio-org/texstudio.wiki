@@ -5,7 +5,7 @@ General dependencies
 
 You need the following libraries to compile TeXstudio:
 
--   Qt (Qt 6.2.x version is recommended). However it should work with Qt \>= 5.9. 
+-   Qt (Qt >6.2.x version is recommended). However it should work with Qt \>= 5.14. 
 -   Poppler, if you want to use the internal pdf viewer
 -   QtMultimedia, if you want to watch movies in the internal pdf viewer
 
@@ -18,7 +18,7 @@ The second method uses MSYS2 which allows a complete build but using qtcreator f
 ## Method 1: Qt SDK
 ### Prerequisites
 
--   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt 6.4.x). Install "Desktop MinW32" and "Qt5 Compatibility Module".
+-   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt >6.10.1). Install "Desktop MinGW32" and "Qt5 Compatibility Module".
 -   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`.
 
 ### Setting up
