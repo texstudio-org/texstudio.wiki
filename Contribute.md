@@ -20,7 +20,7 @@ In case of a bug report, please state version and operation system and a descrip
 You do not necessarily have to be a programmer to help and make TeXstudio even better. There are many ways to contribute.
 
 * Write cwl-files for your favorite package.
-* [Translate](https://www.transifex.com/texstudio/texstudio/) TeXstudio into a new language or update an existing translation.
+* [Translate](https://app.transifex.com/texstudio/texstudio/dashboard/) TeXstudio into a new language or update an existing translation.
 * Design icons.
 * Help on improving our website.
 * Update or extend the [user manual](https://htmlpreview.github.io/?https://github.com/texstudio-org/texstudio/master/utilities/manual/usermanual_en.html) or [the wiki](https://github.com/texstudio-org/texstudio/wiki).
