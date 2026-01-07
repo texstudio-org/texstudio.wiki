@@ -18,7 +18,7 @@ The second method uses MSYS2 which allows a complete build but using qtcreator f
 ## Method 1: Qt SDK
 ### Prerequisites
 
--   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt >6.10.1). Install "Desktop MinGW" and "Qt5 Compatibility Module".
+-   Recent Qt SDK available from [qt.io](https://www.qt.io) (Qt >6.10.1, MingW). Install "Desktop MinGW" and "Qt5 Compatibility Module".
 -   If you want to compile the most recent code, you need to clone from the [github repository](https://github.com/texstudio-org/texstudio.git). For this you need a git client, e.g. [TortoiseGit](https://tortoisegit.org/) or official client [git-win](https://git-scm.com/download/win). Then create an empty directory and clone https://github.com/texstudio-org/texstudio.git into this directory. In command line it would be `git clone https://github.com/texstudio-org/texstudio.git`.
 
 ### Setting up
@@ -30,6 +30,7 @@ When you open `CMakeLists.txt` for the first time in QtCreator, it will ask you 
 -   Start QtCreator.
 -   Open `CMakeLists.txt`
 -   Optionally change the target (debug/release).
+-   Run CMake from "Current configuration" (initial configuration may fail,but the second run should succeed)
 -   Build texstudio. (Strg+B in Qt Creator)
 
 ### Start
