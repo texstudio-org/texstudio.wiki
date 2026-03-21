@@ -56,6 +56,7 @@ Feel free to add your own scripts.
 - [ChatGPT for TeXstudio](#chatgpt-for-texstudio)
 - [Replace character with placeholders](#replace-character-with-placeholders)
 - [Automatically open pdf when loading tex files](#automatically-show-pdf-when-opening-tex-files)
+- [Find references in current document with missing labels](#find-references-in-current-document-with-missing-labels)
 
 Trivial eval example
 --------------------
@@ -1304,3 +1305,16 @@ buildManager.runCommand(\"txs:///view-pdf\",editor.fileInfo())
 ~~~
 
 Tested with 4.8.9
+
+Find references in current document with missing labels
+----------------------------------------------------------
+This counts labels for all used references. Print result to console, so needs to be started from a console.
+~~~
+var ri=editor.document().refItems();
+for(var elem in ri){
+	var cnt=editor.document().countLabels(ri[elem])
+	if(cnt!=1){
+		debug("Missing:"+ri[elem]);
+	}
+}
+~~~
