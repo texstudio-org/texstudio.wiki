@@ -63,6 +63,11 @@ This set-up does not allow for compiling poppler, hence no internal pdf viewer c
 -    in texstudio: ```./texstudio```
 -    you can run gdb to get better backtraces but the crash handler should also be capable of delivering better backtraces. It is probably possible to use qtcreator with this set-up, but that has not been tried.
 
+### Debuging with qt creator
+- open the project (i.e. the CMakeTextList.txt file)
+- instead of using a preset Qt kit, import existing build !
+- run/debug TeXstudio (see qt creator manual for details)
+
 ## Method 3: vcpkg
 vcpkg allows debug builds with poppler which can be debugged in qtcreator.
 
