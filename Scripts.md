@@ -57,6 +57,7 @@ Feel free to add your own scripts.
 - [Replace character with placeholders](#replace-character-with-placeholders)
 - [Automatically open pdf when loading tex files](#automatically-show-pdf-when-opening-tex-files)
 - [Find references in current document with missing labels](#find-references-in-current-document-with-missing-labels)
+- [Call Tool clean auxiliary files on txs exit](#call-tool-clean-auxiliary-files-on-txs-exit)
 
 Trivial eval example
 --------------------
@@ -1320,7 +1321,7 @@ for(var elem in ri){
 ~~~
 
 
-Call Tool clean auxiliary file on txs exit
+Call Tool clean auxiliary files on txs exit
 ----------------------------------------------------------
 
 Trigger: `?txs-quit` 
