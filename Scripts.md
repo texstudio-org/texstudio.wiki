@@ -1318,3 +1318,15 @@ for(var elem in ri){
 	}
 }
 ~~~
+
+
+Call Tool clean auxiliary file on txs exit
+----------------------------------------------------------
+
+Trigger: `?txs-quit` 
+
+~~~
+app.cleanAll()
+~~~
+
+Tested with 4.9.11
